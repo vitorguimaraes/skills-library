@@ -1,0 +1,16 @@
+https://github.com/googlechrome/modern-web-guidance
+https://github.com/rtk-ai/rtk
+https://github.com/mksglu/context-mode
+https://github.com/akitaonrails/ai-memory
+https://github.com/Graphify-Labs/graphify
+https://github.com/DietrichGebert/ponytail/tree/main
+https://github.com/goul4rt/lgpd-skills
+https://github.com/pbakaus/impeccable
+https://github.com/cloudflare/security-audit-skill
+https://github.com/Leonxlnx/taste-skill
+https://github.com/juliusbrussee/caveman
+https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+https://github.com/multica-ai/andrej-karpathy-skills
+https://github.com/obra/superpowers/tree/main
+https://github.com/tt-a1i/archify
+https://github.com/heygen-com/hyperframes

@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca de Skills para Agentes de Código</title>
+<meta name="description" content="Análise de 16 skills e plugins para agentes de código (Claude Code, Codex, Cursor...), separados por tema, com comparativos e vereditos.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+
+<!-- ================= Sumário ================= -->
+<nav class="toc" aria-label="Sumário">
+  <a class="brand" href="#topo">Biblioteca de Skills</a>
+  <ol>
+    <li><a href="#visao-geral">Visão geral</a></li>
+    <li><a href="#tokens"><span class="dot" style="--c:var(--t-tokens)"></span>Tokens e contexto</a>
+      <ol>
+        <li><a href="#rtk">RTK</a></li>
+        <li><a href="#context-mode">Context Mode</a></li>
+        <li><a href="#caveman">Caveman</a></li>
+        <li><a href="#cmp-tokens">Comparativo</a></li>
+      </ol>
+    </li>
+    <li><a href="#disciplina"><span class="dot" style="--c:var(--t-disc)"></span>Disciplina e método</a>
+      <ol>
+        <li><a href="#ponytail">Ponytail</a></li>
+        <li><a href="#karpathy">Karpathy Skills</a></li>
+        <li><a href="#superpowers">Superpowers</a></li>
+        <li><a href="#caveman-vs-ponytail">Caveman × Ponytail</a></li>
+        <li><a href="#cmp-disciplina">Comparativo</a></li>
+      </ol>
+    </li>
+    <li><a href="#memoria"><span class="dot" style="--c:var(--t-mem)"></span>Memória e conhecimento</a>
+      <ol>
+        <li><a href="#ai-memory">ai-memory</a></li>
+        <li><a href="#graphify">Graphify</a></li>
+        <li><a href="#cmp-memoria">Comparativo</a></li>
+      </ol>
+    </li>
+    <li><a href="#design"><span class="dot" style="--c:var(--t-design)"></span>Design e frontend</a>
+      <ol>
+        <li><a href="#impeccable">Impeccable</a></li>
+        <li><a href="#taste">Taste Skill</a></li>
+        <li><a href="#uupm">UI UX Pro Max</a></li>
+        <li><a href="#mwg">Modern Web Guidance</a></li>
+        <li><a href="#cmp-design">Comparativo</a></li>
+      </ol>
+    </li>
+    <li><a href="#seguranca"><span class="dot" style="--c:var(--t-sec)"></span>Segurança e conformidade</a>
+      <ol>
+        <li><a href="#security-audit">Security Audit</a></li>
+        <li><a href="#lgpd">LGPD Skills</a></li>
+        <li><a href="#cmp-seguranca">Comparativo</a></li>
+      </ol>
+    </li>
+    <li><a href="#visual"><span class="dot" style="--c:var(--t-visual)"></span>Diagramas e vídeo</a>
+      <ol>
+        <li><a href="#archify">Archify</a></li>
+        <li><a href="#hyperframes">HyperFrames</a></li>
+        <li><a href="#cmp-visual">Comparativo</a></li>
+      </ol>
+    </li>
+    <li><a href="#stacks">Stacks recomendadas</a></li>
+    <li><a href="#conflitos">Conflitos e cuidados</a></li>
+  </ol>
+</nav>
+
+<main id="topo">
+
+<!-- ================= Cabeçalho ================= -->
+<header class="masthead">
+  <p class="kicker">Análise de skills · dezembro de 2026</p>
+  <h1>Biblioteca de Skills para Agentes de Código</h1>
+  <p class="deck">Dezesseis skills e plugins para Claude Code, Codex, Cursor e afins, agrupados em seis temas. Para cada um: o problema que resolve, como funciona, quando é útil, as ressalvas e se vale a pena instalar. No fim de cada tema há um comparativo entre as opções parecidas.</p>
+  <ul class="facts">
+    <li><strong>16</strong>repositórios analisados</li>
+    <li><strong>6</strong>temas</li>
+    <li><strong>7</strong>comparativos</li>
+    <li><strong>13/12/2026</strong>data dos dados</li>
+  </ul>
+</header>
+
+<!-- ================= Visão geral ================= -->
+<section class="block" id="visao-geral">
+  <h2>Visão geral</h2>
+  <p class="lead">A tabela resume tudo. Os vereditos são relativos ao público geral (um dev que usa agente de código no dia a dia); um "Situacional" pode ser essencial no seu caso específico.</p>
+
+  <div class="table-wrap">
+  <table class="overview">
+    <thead>
+      <tr><th>Skill</th><th>Tema</th><th>Mecanismo</th><th>Estrelas</th><th>Veredito</th><th>Em uma frase</th></tr>
+    </thead>
+    <tbody>
+      <tr><th><a href="#rtk">RTK</a></th><td><span class="dot" style="--c:var(--t-tokens)"></span> Tokens</td><td>CLI + hook</td><td class="num">89,8k</td><td><span class="badge v-ess">Essencial</span></td><td>Comprime a saída de comandos (git, testes, linters) antes de o agente ler.</td></tr>
+      <tr><th><a href="#context-mode">Context Mode</a></th><td><span class="dot" style="--c:var(--t-tokens)"></span> Tokens</td><td>Plugin: hooks + MCP</td><td class="num">38,8k</td><td><span class="badge v-rec">Recomendado</span></td><td>Tira a saída de ferramentas da janela de contexto: sandbox, índice SQLite e busca.</td></tr>
+      <tr><th><a href="#caveman">Caveman</a></th><td><span class="dot" style="--c:var(--t-tokens)"></span> Tokens</td><td>Skill + proxy local</td><td class="num">126,5k</td><td><span class="badge v-sit">Situacional</span></td><td>O agente fala menos (voz telegráfica) e lê menos (proxy que poda tool output).</td></tr>
+      <tr><th><a href="#ponytail">Ponytail</a></th><td><span class="dot" style="--c:var(--t-disc)"></span> Disciplina</td><td>Skill always-on + comandos</td><td class="num">211,7k</td><td><span class="badge v-ess">Essencial</span></td><td>O agente escreve só o código necessário, sem cortar validação, segurança ou testes.</td></tr>
+      <tr><th><a href="#karpathy">Karpathy Skills</a></th><td><span class="dot" style="--c:var(--t-disc)"></span> Disciplina</td><td>CLAUDE.md (regras)</td><td class="num">240,9k</td><td><span class="badge v-opt">Opcional</span></td><td>Quatro princípios num arquivo: pensar antes, simplicidade, mudança cirúrgica, metas verificáveis.</td></tr>
+      <tr><th><a href="#superpowers">Superpowers</a></th><td><span class="dot" style="--c:var(--t-disc)"></span> Disciplina</td><td>Framework de skills</td><td class="num">337,2k</td><td><span class="badge v-rec">Recomendado</span></td><td>Metodologia completa: brainstorm → plano → worktree → subagentes com TDD → review.</td></tr>
+      <tr><th><a href="#ai-memory">ai-memory</a></th><td><span class="dot" style="--c:var(--t-mem)"></span> Memória</td><td>Binário + serviço + hooks</td><td class="num">17,0k</td><td><span class="badge v-sit">Situacional</span></td><td>Memória de longo prazo compartilhada entre agentes, máquinas e pessoas, em markdown no git.</td></tr>
+      <tr><th><a href="#graphify">Graphify</a></th><td><span class="dot" style="--c:var(--t-mem)"></span> Memória</td><td>CLI Python + skill</td><td class="num">160,5k</td><td><span class="badge v-sit">Situacional</span></td><td>Transforma o codebase num grafo de conhecimento consultável, em vez de grep.</td></tr>
+      <tr><th><a href="#impeccable">Impeccable</a></th><td><span class="dot" style="--c:var(--t-design)"></span> Design</td><td>Skill + hook + CLI</td><td class="num">126,1k</td><td><span class="badge v-rec">Recomendado</span></td><td>Vocabulário de design (23 comandos) e um detector determinístico de "AI slop".</td></tr>
+      <tr><th><a href="#taste">Taste Skill</a></th><td><span class="dot" style="--c:var(--t-design)"></span> Design</td><td>Skill + scripts Node</td><td class="num">128,9k</td><td><span class="badge v-sit">Situacional</span></td><td>Sites institucionais com direção de arte, fotos reais e checagem em navegador.</td></tr>
+      <tr><th><a href="#uupm">UI UX Pro Max</a></th><td><span class="dot" style="--c:var(--t-design)"></span> Design</td><td>Skill + base de dados</td><td class="num">163,3k</td><td><span class="badge v-sit">Situacional</span></td><td>Base pesquisável de estilos, paletas e fontes que gera um design system por setor.</td></tr>
+      <tr><th><a href="#mwg">Modern Web Guidance</a></th><td><span class="dot" style="--c:var(--t-design)"></span> Design</td><td>Skill + CLI de busca</td><td class="num">30,5k</td><td><span class="badge v-rec">Recomendado</span></td><td>Guias oficiais (Chrome, Edge, Firefox, MDN) para usar APIs modernas da web.</td></tr>
+      <tr><th><a href="#security-audit">Security Audit</a></th><td><span class="dot" style="--c:var(--t-sec)"></span> Segurança</td><td>Skill multiagente</td><td class="num">86,9k</td><td><span class="badge v-rec">Recomendado</span></td><td>Auditoria de segurança com revisores paralelos e verificação independente (Cloudflare).</td></tr>
+      <tr><th><a href="#lgpd">LGPD Skills</a></th><td><span class="dot" style="--c:var(--t-sec)"></span> Segurança</td><td>19 skills orquestradas</td><td class="num">365</td><td><span class="badge v-rec">Recomendado</span></td><td>Engenharia de privacidade para LGPD, normas da ANPD e ECA Digital.</td></tr>
+      <tr><th><a href="#archify">Archify</a></th><td><span class="dot" style="--c:var(--t-visual)"></span> Visual</td><td>Skill + renderizador</td><td class="num">109,5k</td><td><span class="badge v-sit">Situacional</span></td><td>Diagramas interativos, páginas explicativas e PR walkthroughs em HTML.</td></tr>
+      <tr><th><a href="#hyperframes">HyperFrames</a></th><td><span class="dot" style="--c:var(--t-visual)"></span> Visual</td><td>Framework + skills + CLI</td><td class="num">101,8k</td><td><span class="badge v-sit">Situacional</span></td><td>Vídeo escrito em HTML/CSS/JS e renderizado em MP4 (HeyGen).</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="legend">
+    <div>
+      <h3>Vereditos</h3>
+      <dl>
+        <dt><span class="badge v-ess">Essencial</span></dt><dd>Ganho claro para quase todo mundo, com risco baixo. Instale.</dd>
+        <dt><span class="badge v-rec">Recomendado</span></dt><dd>Vale a pena para a maioria de quem trabalha naquela área.</dd>
+        <dt><span class="badge v-sit">Situacional</span></dt><dd>Excelente num cenário específico, dispensável fora dele.</dd>
+        <dt><span class="badge v-opt">Opcional</span></dt><dd>Útil, mas redundante se você já usa outra opção do tema.</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>Mecanismos</h3>
+      <dl>
+        <dt>Regras / prompt</dt><dd>Texto carregado no contexto (CLAUDE.md, AGENTS.md). Depende do modelo obedecer.</dd>
+        <dt>Skill</dt><dd>Instruções e scripts carregados sob demanda quando a tarefa combina.</dd>
+        <dt>Hook</dt><dd>Código que intercepta eventos do agente (antes de uma ferramenta, no início da sessão). Age mesmo sem o modelo "lembrar".</dd>
+        <dt>Proxy / serviço</dt><dd>Processo local entre o agente e o provedor ou rodando em segundo plano. Mais poder, mais peças móveis.</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>Sobre os números</h3>
+      <p style="color:var(--ink-2);font-size:.92rem;margin:.3rem 0 0">Estrelas e datas vêm da API do GitHub em 13/12/2026. Benchmarks citados vêm dos READMEs e são <strong>declarados pelos próprios autores</strong>, salvo quando atribuídos a terceiros. Estrela não mede qualidade: o projeto com menos estrelas (LGPD Skills, 365) é o mais relevante para empresas brasileiras.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     TEMA 1 — TOKENS E CONTEXTO
+     ===================================================================== -->
+<section class="theme t-tokens" id="tokens">
+  <div class="theme-head">
+    <p class="kicker">Tema 1</p>
+    <h2>Economia de tokens e de contexto</h2>
+    <p>Num agente de código, a maior parte dos tokens não é a sua pergunta nem a resposta: é a <strong>saída das ferramentas</strong>. Um <code>npm test</code> com 800 testes passando, um <code>git diff</code> grande, uma página web inteira. Tudo isso entra na janela de contexto, é reenviado a cada turno, encarece a sessão e antecipa a compactação. As três ferramentas deste tema atacam esse problema em pontos diferentes do caminho.</p>
+  </div>
+
+  <!-- RTK -->
+  <article class="skill" id="rtk">
+    <div class="skill-head">
+      <h3><a href="https://github.com/rtk-ai/rtk">RTK</a></h3>
+      <span class="repo">rtk-ai/rtk</span>
+    </div>
+    <div class="meta">
+      <span class="stat">★ 89,8k</span><span class="stat">Rust</span><span class="stat">Apache-2.0 (motor e proxy em BUSL-1.1)</span>
+      <span class="tag">CLI + hook</span><span class="tag">Always-on</span><span class="tag">18 agentes</span>
+    </div>
+    <p class="oneliner">Um binário em Rust que fica entre o agente e o terminal e devolve uma versão enxuta da saída de cada comando.</p>
+    <div class="cols">
+      <div>
+        <h4>Problema que resolve</h4>
+        <p>Comandos de desenvolvimento são verbosos para humanos e caros para modelos. O agente roda <code>git status</code> e lê 40 linhas; roda a suíte de testes e lê centenas de linhas de "PASS". O RTK corta isso <strong>antes</strong> de entrar no contexto, então também não quebra o cache de prompt.</p>
+        <h4>Como funciona</h4>
+        <ul>
+          <li><code>rtk init -g</code> instala um hook; quando o agente roda <code>git status</code>, o hook executa <code>rtk git status</code>.</li>
+          <li>Mais de 100 comandos com filtros próprios: testes mostram só falhas com a asserção; linters agrupam por regra; <code>docker</code>/<code>kubectl</code> só os campos essenciais.</li>
+          <li>Três garantias: nunca bloqueia (se o filtro falhar, sai o texto cru com o mesmo exit code), nunca imprime mais que o original, e o que foi cortado diz onde está a versão completa.</li>
+          <li><code>rtk gain</code> mostra quanto foi economizado; <code>rtk discover</code> aponta oportunidades perdidas.</li>
+          <li>Opcional: <em>pipelines</em> (comprimir Read/Grep, mandar leituras grandes para um modelo barato) e um proxy de tráfego de API.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quando é útil</h4>
+        <ul>
+          <li>Qualquer pessoa que deixa o agente rodar testes, builds e git com frequência.</li>
+          <li>Monorepos e suítes grandes, onde a saída dos testes domina a sessão.</li>
+          <li>Infra: <code>kubectl</code>, <code>terraform</code>, AWS CLI.</li>
+          <li>Quem quer medir o gasto (o <code>rtk gain</code> dá números locais).</li>
+        </ul>
+        <h4>Ressalvas</h4>
+        <ul>
+          <li>"Até 90% menos saída de comando" não é 90% menos custo: a saída de comando é só uma parte dos tokens de entrada. O próprio README avisa.</li>
+          <li>Por padrão só reescreve comandos de shell. Read, Grep e Glob nativos passam intactos, a menos que você ative um pipeline.</li>
+          <li>Em agentes sem hook (Windsurf, Cline, Kilo), vira um arquivo de regras e depende de o modelo obedecer.</li>
+          <li>Existe outro crate chamado "rtk"; confira com <code>rtk gain</code>. O plano Pro (gateway, políticas, auditoria) é pago.</li>
+        </ul>
+      </div>
+    </div>
+    <details>
+      <summary>Instalação</summary>
+<pre><code>brew install rtk            # macOS / Linux com Homebrew
+rtk init -g                 # liga no Claude Code (outros: --codex, --gemini, --agent cursor...)
+rtk gain                    # depois de alguns dias, veja a economia</code></pre>
+      <p>Edição só Apache-2.0, sem o motor de pipelines: <code>brew install rtk-ai/tap/rtk-oss</code>. Telemetria desligada por padrão.</p>
+    </details>
+    <div class="verdict">
+      <span class="badge v-ess">Essencial</span>
+      <p><strong>Vale a pena.</strong> É a instalação de menor risco da lista: não muda como você trabalha, não interfere no cache, tem saída de emergência (<code>rtk bypass</code>) e mede o próprio resultado. Instale e esqueça.</p>
+    </div>
+  </article>
+
+  <!-- CONTEXT MODE -->
+  <article class="skill" id="context-mode">
+    <div class="skill-head">
+      <h3><a href="https://github.com/mksglu/context-mode">Context Mode</a></h3>
+      <span class="repo">mksglu/context-mode</span>
+    </div>
+    <div class="meta">
+      <span class="stat">★ 38,8k</span><span class="stat">JavaScript</span><span class="stat">Source-available (gratuito)</span>
+      <span class="tag">Plugin: hooks + MCP + skills</span><span class="tag">Always-on</span><span class="tag">11 agentes</span>
+    </div>
+    <p class="oneliner">Em vez de despejar a saída no contexto, o agente processa os dados num sandbox local e só recebe o que pediu.</p>
+    <div class="cols">
+      <div>
+        <h4>Problema que resolve</h4>
+        <p>Ler um JSON de 1 MB, um log de 2.000 linhas ou uma página de documentação inteira para responder uma pergunta de uma linha. O RTK encurta saída de comandos conhecidos; o Context Mode muda o <strong>fluxo</strong>: o dado bruto nunca entra no contexto.</p>
+        <h4>Como funciona</h4>
+        <ul>
+          <li>Um hook <code>PreToolUse</code> bloqueia Reads de arquivo inteiro acima de 16 KB, WebFetch, curl/wget e dumps de shell, e responde ao agente com a chamada exata a usar no lugar.</li>
+          <li><code>ctx_execute</code> ("Code Mode"): o agente escreve um script curto, o script roda no sandbox e só o que ele imprime volta. Exemplo do README: 1 MB de JSON → 393 bytes no contexto.</li>
+          <li><code>ctx_index</code> / <code>ctx_search</code>: a saída completa vai para um índice SQLite FTS5 por projeto em <code>~/.context-mode</code>, e o agente busca só o trecho relevante.</li>
+          <li>Após compactação, o hook de início de sessão devolve um bloco de estado (até 2 KB) via <code>ctx_resume</code>.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quando é útil</h4>
+        <ul>
+          <li>Sessões longas, que hoje compactam cedo demais.</li>
+          <li>Trabalho com dados: logs, APIs, CSV/JSON grandes, análise de incidentes.</li>
+          <li>Pesquisa em documentação e páginas web pelo agente.</li>
+          <li>Quem precisa de tudo local: zero telemetria, funciona offline depois de instalado.</li>
+        </ul>
+        <h4>Ressalvas</h4>
+        <ul>
+          <li>Muda o comportamento das ferramentas: o agente passa a ser negado ao tentar ler um arquivo grande inteiro. Leitura com intervalo de linhas continua funcionando.</li>
+          <li>Em tarefas de edição de código curtas o ganho é menor; o ganho de 99% é em saídas acima de 10 KB.</li>
+          <li>Requer Node 24.15+. Licença source-available, não OSI. O "Gateway" (memória e recall na nuvem) é um serviço pago separado.</li>
+          <li>Mais peças móveis (hooks + servidor MCP); há um <code>/ctx-doctor</code> para diagnosticar.</li>
+        </ul>
+      </div>
+    </div>
+    <details>
+      <summary>Instalação</summary>
+<pre><code>claude plugin marketplace add mksglu/context-mode
+claude plugin install context-mode@context-mode
+# qualquer agente via npm:
+npm i -g context-mode &amp;&amp; context-mode setup
+# depois, dentro do agente:
+/ctx-doctor     /ctx-stats</code></pre>
+    </details>
+    <div class="verdict">
+      <span class="badge v-rec">Recomendado</span>
+      <p><strong>Vale a pena</strong> se suas sessões são longas ou envolvem dados, logs e web. É o que mais reduz contexto em números absolutos. Para quem só edita código em sessões curtas, o RTK sozinho já cobre a maior parte.</p>
+    </div>
+  </article>
+
+  <!-- CAVEMAN -->
+  <article class="skill" id="caveman">
+    <div class="skill-head">
+      <h3><a href="https://github.com/juliusbrussee/caveman">Caveman</a></h3>
+      <span class="repo">JuliusBrussee/caveman</span>
+    </div>
+    <div class="meta">
+      <span class="stat">★ 126,5k</span><span class="stat">Go</span><span class="stat">Apache-2.0</span>
+      <span class="tag">Skill (voz)</span><span class="tag">Proxy local</span><span class="tag">30+ agentes</span>
+    </div>
+    <p class="oneliner">"Why use many token when few token do trick": o agente responde curto e o proxy poda o que ele lê. O código continua exato.</p>
+    <div class="cols">
+      <div>
+        <h4>Problema que resolve</h4>
+        <p>Respostas prolixas ("Ótima pergunta! Vamos analisar...") e contexto inflado. Começou como uma skill de estilo e virou um pacote de seis partes ("rocks"), cada uma com seu interruptor.</p>
+        <h4>Como funciona</h4>
+        <ul>
+          <li><strong>Say less</strong> (a skill): voz inspirada no ASD-STE100, o inglês controlado de manuais de aviação. Resposta primeiro, uma ideia por frase, código e erros intactos. Volta a frases completas em avisos de segurança e ações irreversíveis. Níveis <code>/caveman</code>, <code>/ultracave</code>, <code>/megacave</code>.</li>
+          <li><strong>Read less</strong> (o proxy): um modelo local de 3,6 MB lê sua pergunta e mantém só as linhas relevantes de cada tool output; dobra saídas antigas quando a conta do cache compensa; deduplica repetições. Todo original fica no disco e pode ser recuperado.</li>
+          <li><strong>Auto</strong>: escolhe modelo e esforço por pedido (exige conta gratuita). <strong>Blocks</strong>: guarda no repo os scripts que o agente escreve para reusar. <strong>Browse</strong>: páginas web comprimidas.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quando é útil</h4>
+        <ul>
+          <li>Quem paga por token via API e quer reduzir a conta da sessão inteira (Read less: 42,9% mais barato em 32 tarefas, segundo o autor).</li>
+          <li>Quem se irrita com respostas longas e quer o texto direto.</li>
+          <li>Equipes que querem um único instalador para vários agentes.</li>
+        </ul>
+        <h4>Ressalvas</h4>
+        <ul>
+          <li>O próprio README é honesto: a voz sozinha corta só <strong>3% a mais</strong> que "Answer concisely." (o <code>/ultracave</code>, 35%). As regras custam cerca de 1.160 tokens de entrada, e em planos cobrados por requisição (Copilot) não economizam nada.</li>
+          <li>A instalação completa coloca um proxy entre o agente e o provedor e mexe na configuração de todos os agentes que encontra. É invasivo.</li>
+          <li>O Auto envia dados a um servidor; o benchmark dele ainda é interino.</li>
+          <li>Evidências externas reais: Adobe Research (corte de custo de 1,4× a 2,4×), JetBrains (sem perda de qualidade mensurável, 8,5% menos output) e Elastic.</li>
+        </ul>
+      </div>
+    </div>
+    <details>
+      <summary>Instalação</summary>
+<pre><code># só a voz (a skill), sem proxy:
+npx skills add JuliusBrussee/caveman -g
+# pacote completo (detecta agentes e logins, mostra o que vai mudar):
+npx @caveman-ai/cli@latest
+caveman status            # o que está ligado
+caveman off browse        # desliga uma parte</code></pre>
+    </details>
+    <div class="verdict">
+      <span class="badge v-sit">Situacional</span>
+      <p><strong>Depende de qual parte.</strong> Só a skill de voz: opcional, o ganho sobre um "seja conciso" no CLAUDE.md é pequeno. O proxy Read less: vale a pena se você paga por token e aceita um intermediário local. Não empilhe com Context Mode e pipelines do RTK sem medir (veja <a href="#conflitos">conflitos</a>).</p>
+    </div>
+  </article>
+
+  <!-- Comparativo tokens -->
+  <div class="compare-block" id="cmp-tokens">
+    <h3>Comparativo: RTK × Context Mode × Caveman</h3>
+    <p>Os três reduzem o que o modelo lê, mas interceptam em pontos diferentes: o RTK no <strong>comando</strong>, o Context Mode na <strong>chamada de ferramenta</strong>, o Caveman no <strong>tráfego de API</strong> (e na resposta).</p>
+    <div class="table-wrap">
+    <table class="compare">
+      <thead><tr><th></th><th>RTK</th><th>Context Mode</th><th>Caveman</th></tr></thead>
+      <tbody>
+        <tr><th>Onde atua</th><td>Saída de comandos de shell</td><td>Saída de ferramentas (Read, WebFetch, shell)</td><td>Toda a conversa enviada ao provedor + texto da resposta</td></tr>
+        <tr><th>Estratégia</th><td>Filtros escritos à mão por comando</td><td>Sandbox + índice FTS5 + busca sob demanda</td><td>Modelo local que poda pelo que você perguntou + voz curta</td></tr>
+        <tr><th>Recupera o original?</th><td>Sim, <code>rtk bypass</code> e aviso de corte</td><td>Sim, tudo fica no índice local</td><td>Sim, <code>caveman_retrieve</code> do disco</td></tr>
+        <tr><th>Mexe no cache de prompt?</th><td>Não</td><td>Não (corta antes de entrar)</td><td>Sim, de propósito, só quando compensa</td></tr>
+        <tr><th>Esforço de instalação</th><td>Baixo (binário + hook)</td><td>Médio (Node 24, hooks, MCP)</td><td>Alto no modo completo (proxy)</td></tr>
+        <tr><th>Ganho declarado</th><td>Até 90% da saída de comandos</td><td>~99% em saídas ≥ 10 KB</td><td>42,9% do custo da sessão</td></tr>
+        <tr><th>Rede / conta</th><td>Nada (telemetria opt-in)</td><td>Nada (zero telemetria)</td><td>Só o Auto exige conta</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="pick">
+      <div><b>Comece pelo RTK</b><span>Risco quase zero e ganho imediato em qualquer projeto com testes e git.</span></div>
+      <div><b>Adicione o Context Mode</b><span>Quando as sessões ficarem longas ou envolverem dados, logs e web.</span></div>
+      <div><b>Considere o Caveman completo</b><span>Se você paga API por token e quer atacar o custo da sessão inteira, em vez de somar mais um interceptador.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     TEMA 2 — DISCIPLINA E MÉTODO
+     ===================================================================== -->
+<section class="theme t-disc" id="disciplina">
+  <div class="theme-head">
+    <p class="kicker">Tema 2</p>
+    <h2>Disciplina de código e metodologia</h2>
+    <p>Os modelos sabem programar; o problema é o comportamento: assumir em silêncio, superengenheirar, mexer no que não foi pedido, declarar "pronto" sem testar. Estas três skills mudam <strong>como</strong> o agente trabalha, cada uma num nível de intervenção: um arquivo de princípios, um temperamento com ferramentas de revisão, ou um processo completo.</p>
+  </div>
+
+  <!-- PONYTAIL -->
+  <article class="skill" id="ponytail">
+    <div class="skill-head">
+      <h3><a href="https://github.com/DietrichGebert/ponytail">Ponytail</a></h3>
+      <span class="repo">DietrichGebert/ponytail</span>
+    </div>
+    <div class="meta">
+      <span class="stat">★ 211,7k</span><span class="stat">JavaScript</span><span class="stat">MIT</span>
+      <span class="tag">Skill always-on</span><span class="tag">8 comandos</span><span class="tag">Painel no Claude Code</span>
+    </div>
+    <p class="oneliner">Põe dentro do agente o dev sênior de rabo de cavalo que olha cinquenta linhas, não diz nada e troca por uma.</p>
+    <div class="cols">
+      <div>
+        <h4>Problema que resolve</h4>
+        <p>Overengineering. Você pede um seletor de data e o agente instala uma biblioteca ou escreve um calendário de 335 linhas. Com Ponytail, ele vê que o repo já tem um componente <code>Input</code> e que todo navegador tem date picker nativo: 10 linhas.</p>
+        <h4>Como funciona</h4>
+        <ul>
+          <li>Uma "escada" de soluções aplicada <strong>depois</strong> de entender o problema: primeiro reusar o que existe no repo e na plataforma, só então escrever código novo. "Preguiçoso na solução, nunca na leitura."</li>
+          <li>Nunca corta: validação em fronteira de confiança, tratamento de perda de dados, segurança, acessibilidade.</li>
+          <li>Lógica com branch, loop, parser, dinheiro ou segurança deixa um teste pequeno.</li>
+          <li>Toda resposta termina com o que foi pulado ou não verificado e os riscos.</li>
+          <li>Atalhos deliberados viram comentários <code>shortcut:</code> que o <code>/ponytail-debt</code> junta num registro de dívida.</li>
+          <li>Níveis <code>lite</code>, <code>full</code>, <code>ultra</code>.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Comandos</h4>
+        <ul>
+          <li><code>/ponytail-review</code>: revisa o diff lendo também o código que a mudança toca (bugs, segurança, carga, testes faltando, o que cortar).</li>
+          <li><code>/ponytail-audit</code>: o mesmo para o repo inteiro, priorizado.</li>
+          <li><code>/ponytail-task-to-pr</code>: de ticket a PR em worktree própria, com rodadas de review por revisores novos até não sobrar achado. Nunca faz merge.</li>
+          <li>No Claude Code, uma faixa acima do prompt mostra custo, tokens e reuso de código da tarefa.</li>
+        </ul>
+        <h4>Ressalvas</h4>
+        <ul>
+          <li>Os números (−53% código, −45% tokens, 98% × 68% de lógica arriscada com teste) são do próprio autor: 39 tarefas, Opus 5.5, 5 execuções cada.</li>
+          <li>Em código que precisa de extensibilidade planejada (SDKs públicos, frameworks), o viés minimalista pode atrapalhar. Dá para insistir, ou usar <code>lite</code>.</li>
+          <li>Instale só do repo oficial ou <code>@dietrichgebert/ponytail</code> no npm: o autor avisa sobre cópias falsas com <code>.exe</code>.</li>
+        </ul>
+      </div>
+    </div>
+    <details>
+      <summary>Instalação</summary>
+<pre><code>/plugin marketplace add DietrichGebert/ponytail
+/plugin install ponytail@ponytail
+# outros agentes: copie AGENTS.md para o projeto
+/ponytail full        # ajusta o nível; /ponytail off desliga</code></pre>
+    </details>
+    <div class="verdict">
+      <span class="badge v-ess">Essencial</span>
+      <p><strong>Vale a pena.</strong> Ataca a causa (código desnecessário) e não o sintoma (tokens), e o efeito dura: menos código é menos manutenção. As regras de "nunca cortar segurança" e "deixar um teste" evitam o risco óbvio de um prompt minimalista. O melhor custo-benefício da lista para quem usa o agente para escrever código.</p>
+    </div>
+  </article>
+
+  <!-- KARPATHY -->
+  <article class="skill" id="karpathy">
+    <div class="skill-head">
+      <h3><a href="https://github.com/multica-ai/andrej-karpathy-skills">Karpathy Skills</a></h3>
+      <span class="repo">multica-ai/andrej-karpathy-skills</span>
+    </div>
+    <div class="meta">
+      <span class="stat">★ 240,9k</span><span class="stat">Markdown</span><span class="stat">MIT segundo o README (GitHub não detecta licença)</span>
+      <span class="tag">CLAUDE.md</span><span class="tag">Regra do Cursor</span><span class="tag">Sem atualização desde 20/04/2026</span>
+    </div>
+    <p class="oneliner">Um único CLAUDE.md com quatro princípios, derivados das observações de Andrej Karpathy sobre os vícios de LLMs ao programar.</p>
+    <div class="cols">
+      <div>
+        <h4>Problema que resolve</h4>
+        <p>As três queixas do post de Karpathy: modelos assumem coisas sem checar e não pedem esclarecimento; complicam código e APIs (1.000 linhas onde 100 bastariam); mudam ou apagam código que não entendem, fora do escopo da tarefa.</p>
+        <h4>Como funciona</h4>
+        <ul>
+          <li><strong>Pense antes de codar</strong>: explicite suposições, apresente interpretações, pare e pergunte quando estiver confuso.</li>
+          <li><strong>Simplicidade primeiro</strong>: nada de features, abstrações ou configurabilidade não pedidas.</li>
+          <li><strong>Mudanças cirúrgicas</strong>: cada linha alterada deve rastrear até o pedido; limpe só a sua bagunça.</li>
+          <li><strong>Execução guiada por metas</strong>: troque "corrija o bug" por "escreva um teste que reproduz e faça passar".</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quando é útil</h4>
+        <ul>
+          <li>Como base mínima de qualquer CLAUDE.md, sem instalar nada.</li>
+          <li>Em agentes que só leem arquivo de regras.</li>
+          <li>Para times que querem um padrão curto, fácil de revisar e de adaptar.</li>
+        </ul>
+        <h4>Ressalvas</h4>
+        <ul>
+          <li>É texto estático: sem comandos, sem hooks, sem medição. Parado desde abril de 2026.</li>
+          <li>Os modelos atuais já seguem boa parte disso por conta própria.</li>
+          <li>Tende à cautela: mais perguntas antes de agir. O próprio README pede bom senso em tarefas triviais.</li>
+          <li>Os comandos de instalação apontam para <code>forrestchang/andrej-karpathy-skills</code> (nome antigo do repo).</li>
+        </ul>
+      </div>
+    </div>
+    <details>
+      <summary>Instalação</summary>
+<pre><code># anexar ao CLAUDE.md do projeto
+curl https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md &gt;&gt; CLAUDE.md
+# ou como plugin
+/plugin marketplace add forrestchang/andrej-karpathy-skills
+/plugin install andrej-karpathy-skills@karpathy-skills</code></pre>
+    </details>
+    <div class="verdict">
+      <span class="badge v-opt">Opcional</span>
+      <p><strong>Leia e copie o que fizer sentido.</strong> É o melhor texto curto sobre o tema e custa poucos tokens. Mas com Ponytail ou Superpowers instalados fica redundante, porque ambos cobrem os quatro princípios com mais ferramental.</p>
+    </div>
+  </article>
+
+  <!-- SUPERPOWERS -->
+  <article class="skill" id="superpowers">
+    <div class="skill-head">
+      <h3><a href="https://github.com/obra/superpowers">Superpowers</a></h3>
+      <span class="repo">obra/superpowers</span>
+    </div>
+    <div class="meta">
+      <span class="stat">★ 337,2k</span><span class="stat">Shell</span><span class="stat">MIT</span>
+      <span class="tag">Framework de ~15 skills</span><span class="tag">Hook de início de sessão</span><span class="tag">Marketplace oficial da Anthropic</span>
+    </div>
+    <p class="oneliner">Uma metodologia de engenharia inteira, empacotada em skills que disparam sozinhas: o agente não pula direto para o código.</p>
+    <div class="cols">
+      <div>
+        <h4>Problema que resolve</h4>
+        <p>O agente que sai codando sem entender o pedido, perde o fio em tarefas longas e declara sucesso sem verificar. O Superpowers impõe processo, e com isso permite que o agente trabalhe sozinho por horas sem desviar do plano.</p>
+        <h4>Como funciona: o fluxo básico</h4>
+        <ul>
+          <li><strong>brainstorming</strong>: faz perguntas para extrair o que você quer e devolve um design em partes legíveis.</li>
+          <li><strong>writing-plans</strong>: tarefas pequenas, com caminhos de arquivo exatos e passos de verificação.</li>
+          <li><strong>using-git-worktrees</strong>: branch isolada com baseline de testes limpa.</li>
+          <li><strong>subagent-driven-development</strong>: um subagente novo por tarefa, com review após cada uma (ou <strong>executing-plans</strong>, mais barato, num contexto só).</li>
+          <li><strong>test-driven-development</strong>: RED-GREEN-REFACTOR estrito; apaga código escrito antes do teste.</li>
+          <li><strong>requesting-code-review</strong> e <strong>finishing-a-development-branch</strong>: review por severidade e decisão de merge/PR.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quando é útil</h4>
+        <ul>
+          <li>Features médias e grandes, em que um plano escrito evita retrabalho.</li>
+          <li>Trabalho autônomo longo (deixar o agente executando um plano).</li>
+          <li>Depuração difícil: <strong>systematic-debugging</strong> em 4 fases, com rastreio de causa raiz.</li>
+          <li>Quem quer escrever skills próprias (<strong>writing-skills</strong> inclui metodologia de teste).</li>
+        </ul>
+        <h4>Ressalvas</h4>
+        <ul>
+          <li>Pesado para tarefas pequenas: um typo não precisa de brainstorming e plano.</li>
+          <li>Subagentes e reviews a cada tarefa consomem mais tokens e tempo de relógio.</li>
+          <li>Opinativo: TDD obrigatório, "workflows mandatórios, não sugestões".</li>
+          <li>Se algo sair errado, há a skill <strong>diagnosing-superpowers</strong>, que lê a transcrição da sessão e aponta onde.</li>
+        </ul>
+      </div>
+    </div>
+    <details>
+      <summary>Instalação</summary>
+<pre><code>/plugin install superpowers@claude-plugins-official
+# teste: inicie uma sessão e peça "Let's make a react todo list";
+# o brainstorming deve disparar antes de qualquer código.</code></pre>
+    </details>
+    <div class="verdict">
+      <span class="badge v-rec">Recomendado</span>
+      <p><strong>Vale a pena</strong> para quem delega features inteiras ao agente. É o projeto mais maduro do tema e o mais adotado. Para correções rápidas o processo atrapalha; nesse perfil, Ponytail sozinho rende mais.</p>
+    </div>
+  </article>
+
+  <!-- CAVEMAN VS PONYTAIL -->
+  <div class="compare-block" id="caveman-vs-ponytail">
+    <h3>Caveman × Ponytail</h3>
+    <p>Os dois vendem "menos", por isso são comparados com frequência. Mas medem coisas diferentes: o Caveman reduz o que o agente <strong>fala e lê</strong>; o Ponytail reduz o que o agente <strong>escreve no seu repositório</strong>.</p>
+    <div class="vs">
+      <div class="side a">
+        <h4>Caveman</h4>
+        <p class="axis">Eixo: prosa e contexto</p>
+        <ul>
+          <li>Encurta a explicação, não o código: "payload verbatim", código e erros intactos.</li>
+          <li>O ganho é em tokens e custo da sessão; some quando a sessão acaba.</li>
+          <li>Voz sozinha: +3% sobre "seja conciso". O ganho real está no proxy Read less.</li>
+          <li>Não muda a qualidade do código produzido, nem para melhor nem para pior.</li>
+          <li>Risco: perder nuance em explicações; resolvido em parte porque volta ao texto normal em avisos.</li>
+        </ul>
+      </div>
+      <div class="mid">vs</div>
+      <div class="side b">
+        <h4>Ponytail</h4>
+        <p class="axis">Eixo: código produzido</p>
+        <ul>
+          <li>Encurta a solução: reusa o que existe, evita dependências, corta abstrações.</li>
+          <li>O ganho fica no repo: menos código para revisar, testar e manter.</li>
+          <li>Tokens e custo caem como efeito colateral (−45% e −26%, segundo o autor).</li>
+          <li>Melhora a qualidade: exige teste em lógica arriscada e lista riscos no fim.</li>
+          <li>Risco: minimalismo onde extensibilidade era necessária; tem níveis para ajustar.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="table-wrap">
+    <table class="compare">
+      <thead><tr><th></th><th>Caveman</th><th>Ponytail</th></tr></thead>
+      <tbody>
+        <tr><th>O que diminui</th><td>Palavras na resposta e bytes no contexto</td><td>Linhas de código e dependências</td></tr>
+        <tr><th>Quem se beneficia</th><td>Sua fatura e sua paciência</td><td>Sua base de código e quem a mantém</td></tr>
+        <tr><th>Efeito nas respostas</th><td>Mais curtas</td><td>Ligeiramente mais longas: termina com o que não foi verificado</td></tr>
+        <tr><th>Ferramentas extras</th><td>Proxy, roteador de modelo, browse, blocks</td><td>Review, audit, dívida técnica, task-to-PR, painel de custo</td></tr>
+        <tr><th>Invasividade</th><td>Skill: baixa. Pacote: alta (proxy)</td><td>Baixa (skill + comandos)</td></tr>
+        <tr><th>Funcionam juntos?</th><td colspan="2">Sim. Eixos ortogonais: um enxuga a conversa, o outro o código. Se só puder escolher um, fique com o Ponytail.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- Comparativo disciplina -->
+  <div class="compare-block" id="cmp-disciplina">
+    <h3>Comparativo: Karpathy × Ponytail × Superpowers</h3>
+    <p>Os três compartilham a mesma filosofia (simplicidade, escopo mínimo, verificação), com níveis de intervenção crescentes.</p>
+    <div class="table-wrap">
+    <table class="compare">
+      <thead><tr><th></th><th>Karpathy Skills</th><th>Ponytail</th><th>Superpowers</th></tr></thead>
+      <tbody>
+        <tr><th>Formato</th><td>Um arquivo de regras</td><td>Skill always-on + comandos</td><td>Framework de skills encadeadas</td></tr>
+        <tr><th>Foco</th><td>Princípios gerais</td><td>Código mínimo e seguro</td><td>Processo: design, plano, TDD, review</td></tr>
+        <tr><th>Peso no contexto</th><td>Muito baixo</td><td>Baixo</td><td>Médio a alto (subagentes)</td></tr>
+        <tr><th>Review de código</th><td>Não</td><td>Sim (<code>/ponytail-review</code>, <code>/ponytail-audit</code>)</td><td>Sim (requesting / receiving code review)</td></tr>
+        <tr><th>Do ticket ao PR</th><td>Não</td><td>Sim (<code>/ponytail-task-to-pr</code>)</td><td>Sim (plano → subagentes → finishing branch)</td></tr>
+        <tr><th>Testes</th><td>Sugere metas verificáveis</td><td>Um teste pequeno para lógica arriscada</td><td>TDD estrito, sempre</td></tr>
+        <tr><th>Melhor para</th><td>Base de qualquer projeto</td><td>Trabalho diário, iterativo</td><td>Features grandes, autonomia longa</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="callout" style="--c:var(--t-disc)">
+      <p><strong>Ponytail e Superpowers juntos?</strong> Funciona, mas os dois têm um orquestrador de "tarefa → PR" (task-to-pr de um lado, subagent-driven-development do outro). Escolha um como fluxo principal para não ter dois processos disputando a mesma tarefa. O temperamento minimalista do Ponytail combina bem com a fase de implementação do Superpowers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     TEMA 3 — MEMÓRIA E CONHECIMENTO
+     ===================================================================== -->
+<section class="theme t-mem" id="memoria">
+  <div class="theme-head">
+    <p class="kicker">Tema 3</p>
+    <h2>Memória e conhecimento do código</h2>
+    <p>Todo agente começa a sessão sem lembrar de nada: nem do que foi tentado ontem, nem de como o sistema se organiza. São dois tipos de memória diferentes. A <strong>episódica</strong> guarda o que aconteceu (decisões, abordagens que falharam, perguntas em aberto). A <strong>estrutural</strong> guarda como o código está ligado (quem chama quem, quais módulos são centrais).</p>
+  </div>
+
+  <!-- AI-MEMORY -->
+  <article class="skill" id="ai-memory">
+    <div class="skill-head">
+      <h3><a href="https://github.com/akitaonrails/ai-memory">ai-memory</a></h3>
+      <span class="repo">akitaonrails/ai-memory</span>
+    </div>
+    <div class="meta">
+      <span class="stat">★ 17,0k</span><span class="stat">Rust</span><span class="stat">MIT</span>
+      <span class="tag">Binário + serviço local</span><span class="tag">Hooks + MCP</span><span class="tag">20+ agentes</span>
+    </div>
+    <p class="oneliner">Memória episódica que segue você entre agentes, projetos, máquinas e colegas. Saia do Claude Code no meio da tarefa, abra o Codex e continue.</p>
+    <div class="cols">
+      <div>
+        <h4>Problema que resolve</h4>
+        <p>As memórias nativas (o <code>MEMORY.md</code> do Claude Code, as do Cursor) ficam presas a uma máquina e a um fornecedor. Trocar de ferramenta ou passar o trabalho para um colega significa explicar tudo de novo.</p>
+        <h4>Como funciona</h4>
+        <ul>
+          <li><strong>Captura</strong>: hooks registram prompts, tool calls e limites de sessão, sanitizados numa fronteira de privacidade antes de guardar.</li>
+          <li><strong>Consolidação</strong>: no fim da sessão, viram páginas markdown num wiki versionado em git, a fonte da verdade. O banco é só um índice derivado.</li>
+          <li><strong>Recall</strong>: a próxima sessão recebe um resumo curto e pode buscar por texto, entidades, links e, opcionalmente, vetores.</li>
+          <li><strong>Handoff</strong>: passagem de bastão tipada entre agentes, reivindicada uma única vez.</li>
+          <li><strong>Zero chamadas a LLM por padrão.</strong> A memória envelhece por agenda, e o que é usado envelhece mais devagar. Nada é apagado de verdade (fica no git).</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quando é útil</h4>
+        <ul>
+          <li>Você alterna entre Claude Code, Codex, Cursor ou Gemini conforme a tarefa ou o limite de uso.</li>
+          <li>Você trabalha em mais de uma máquina (desktop e notebook).</li>
+          <li>Times: um servidor compartilhado faz o que a sessão de um aprendeu ficar disponível para os agentes de todos, com autenticação multiusuário e log de auditoria incluídos.</li>
+          <li>Quem quer a memória legível e editável: abre no Obsidian, faz grep, edita à mão.</li>
+        </ul>
+        <h4>Ressalvas</h4>
+        <ul>
+          <li>Roda um serviço (systemd/launchd). É infraestrutura para manter, sobretudo no modo time.</li>
+          <li>Com um agente só, numa máquina só, a memória nativa do Claude Code pode bastar.</li>
+          <li>Windows nativo é experimental (WSL2 é suportado).</li>
+          <li>Recursos com LLM ("dream", consolidação reescrita) são opt-in e passam por avaliação antes de virar padrão: bom sinal de maturidade.</li>
+        </ul>
+      </div>
+    </div>
+    <details>
+      <summary>Instalação</summary>
+<pre><code>curl -fsSL https://github.com/akitaonrails/ai-memory/releases/latest/download/install.sh | sh
+ai-memory setup          # mostra o plano e pergunta antes; --plan só mostra
+# depois, em qualquer agente: "What do you remember about this project?"</code></pre>
+      <p>O instalador confere o checksum SHA-256 da release antes de instalar. Projeto de Fabio Akita (AkitaOnRails).</p>
+    </details>
+    <div class="verdict">
+      <span class="badge v-sit">Situacional</span>
+      <p><strong>Vale a pena se você usa mais de um agente ou trabalha em time.</strong> É o projeto mais bem pensado do tema (markdown como fonte, zero LLM, nada apagado, handoffs explícitos). Para uso solo com um agente, o ganho sobre a memória nativa é menor que o custo de manter o serviço.</p>
+    </div>
+  </article>
+
+  <!-- GRAPHIFY -->
+  <article class="skill" id="graphify">
+    <div class="skill-head">
+      <h3><a href="https://github.com/Graphify-Labs/graphify">Graphify</a></h3>
+      <span class="repo">Graphify-Labs/graphify</span>
+    </div>
+    <div class="meta">
+      <span class="stat">★ 160,5k</span><span class="stat">Python</span><span class="stat">Apache-2.0</span>
+      <span class="tag">CLI + skill <code>/graphify</code></span><span class="tag">Sob demanda</span><span class="tag">20+ agentes</span>
+    </div>
+    <p class="oneliner">Transforma o projeto (código, docs, schemas SQL, PDFs) num grafo de conhecimento que o agente consulta em vez de fazer grep.</p>
+    <div class="cols">
+      <div>
+        <h4>Problema que resolve</h4>
+        <p>Num codebase grande ou desconhecido, o agente gasta muitos tokens explorando arquivo por arquivo e ainda assim perde conexões entre módulos. O grafo responde "como A chega em B?" sem reler o projeto.</p>
+        <h4>Como funciona</h4>
+        <ul>
+          <li>Código é analisado com AST do tree-sitter, em cerca de 40 linguagens: determinístico, local, sem LLM.</li>
+          <li>Docs, PDFs, imagens e vídeo passam por um passe semântico com o modelo do seu agente.</li>
+          <li>Cada aresta é marcada <code>EXTRACTED</code> (explícita no código) ou <code>INFERRED</code> (resolvida pelo Graphify).</li>
+          <li>Detecta subsistemas (comunidades Leiden) e "god nodes" (os componentes por onde tudo passa).</li>
+          <li>Gera <code>graph.html</code> (navegável), <code>GRAPH_REPORT.md</code> (destaques) e <code>graph.json</code> (consultável com <code>query</code>, <code>path</code>, <code>explain</code>).</li>
+          <li>Modo <code>--strict</code> no Claude Code nega Read/Grep até o agente consultar o grafo.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quando é útil</h4>
+        <ul>
+          <li>Entrar num projeto desconhecido: "explique como os componentes se conectam".</li>
+          <li>Mudar um componente compartilhado: rastrear chamadores e dependências.</li>
+          <li>Investigar bugs: o caminho entre um endpoint e o storage.</li>
+          <li>Comentários <code># WHY:</code> e ADRs viram nós ligados ao código.</li>
+        </ul>
+        <h4>Ressalvas</h4>
+        <ul>
+          <li>Na versão open source o grafo é um retrato: precisa ser refeito quando o código muda. O "sempre atualizado" é o SaaS pago, e o README o promove bastante.</li>
+          <li>O passe semântico sobre docs e mídia consome tokens.</li>
+          <li>Em projetos pequenos, grep resolve e o grafo é sobrecarga.</li>
+          <li>O pacote no PyPI é <code>graphifyy</code>, com dois "y". Os outros <code>graphify*</code> não são oficiais.</li>
+        </ul>
+      </div>
+    </div>
+    <details>
+      <summary>Instalação</summary>
+<pre><code>uv tool install graphifyy     # ou: pipx install graphifyy
+graphify install              # registra a skill no Claude Code
+# no agente:
+/graphify .
+graphify path "FastAPI" "ModelField"</code></pre>
+    </details>
+    <div class="verdict">
+      <span class="badge v-sit">Situacional</span>
+      <p><strong>Vale a pena para codebases grandes, legados ou desconhecidos</strong>, e para onboarding. O parse local e as arestas com procedência são diferenciais reais. Para projetos pequenos e conhecidos, é dispensável.</p>
+    </div>
+  </article>
+
+  <!-- Comparativo memória -->
+  <div class="compare-block" id="cmp-memoria">
+    <h3>Comparativo: ai-memory × Graphify × memória nativa</h3>
+    <p>Não competem diretamente: um lembra o que <em>aconteceu</em>, o outro como o código <em>é</em>. O Context Mode também guarda um pouco de continuidade (o bloco de estado após a compactação), mas só dentro de uma sessão.</p>
+    <div class="table-wrap">
+    <table class="compare">
+      <thead><tr><th></th><th>ai-memory</th><th>Graphify</th><th>Memória nativa (ex.: Claude Code)</th></tr></thead>
+      <tbody>
+        <tr><th>Tipo de memória</th><td>Episódica: decisões, falhas, handoffs</td><td>Estrutural: dependências, chamadas, conceitos</td><td>Notas e preferências</td></tr>
+        <tr><th>Como alimenta</th><td>Automático, por hooks</td><td>Sob demanda (<code>/graphify</code>)</td><td>O agente decide anotar</td></tr>
+        <tr><th>Formato</th><td>Wiki markdown em git</td><td>Grafo JSON + HTML</td><td>Arquivos markdown locais</td></tr>
+        <tr><th>Entre agentes</th><td>Sim, 20+</td><td>Sim, o grafo é um arquivo</td><td>Não</td></tr>
+        <tr><th>Entre máquinas e pessoas</th><td>Sim (servidor próprio)</td><td>Via commit do grafo</td><td>Não</td></tr>
+        <tr><th>Usa LLM?</th><td>Não por padrão</td><td>Não para código; sim para docs e mídia</td><td>Sim</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="pick">
+      <div><b>Usa um agente, numa máquina</b><span>Memória nativa + Graphify quando o projeto for grande.</span></div>
+      <div><b>Alterna agentes ou máquinas</b><span>ai-memory. É o único que resolve a passagem de bastão.</span></div>
+      <div><b>Time num codebase grande</b><span>Os dois: ai-memory para o histórico, Graphify para o mapa.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     TEMA 4 — DESIGN E FRONTEND
+     ===================================================================== -->
+<section class="theme t-design" id="design">
+  <div class="theme-head">
+    <p class="kicker">Tema 4</p>
+    <h2>Design e frontend</h2>
+    <p>Peça uma página a um agente sem orientação e você recebe sempre a mesma: fonte Inter, gradiente roxo-azul, cards dentro de cards, um ícone em quadrado arredondado sobre cada título. E, por baixo, JavaScript pesado para coisas que a plataforma já faz. Três skills deste tema atacam a <strong>estética</strong>; uma ataca a <strong>correção técnica</strong>.</p>
+  </div>
+
+  <!-- IMPECCABLE -->
+  <article class="skill" id="impeccable">
+    <div class="skill-head">
+      <h3><a href="https://github.com/pbakaus/impeccable">Impeccable</a></h3>
+      <span class="repo">pbakaus/impeccable</span>
+    </div>
+    <div class="meta">
+      <span class="stat">★ 126,1k</span><span class="stat">Rust (motor)</span><span class="stat">Apache-2.0</span>
+      <span class="tag">Skill + hook de design</span><span class="tag">CLI para CI</span><span class="tag">Extensão Chrome</span>
+    </div>
+    <p class="oneliner">Um vocabulário de design para o seu agente, com um revisor e um detector de "AI slop" que roda sem LLM.</p>
+    <div class="cols">
+      <div>
+        <h4>Problema que resolve</h4>
+        <p>"Deixa mais bonito" obriga o agente a adivinhar. O Impeccable dá nomes para movimentos de design (<code>bolder</code>, <code>quieter</code>, <code>distill</code>) com um playbook para cada, e pega os vícios típicos antes que entrem em produção.</p>
+        <h4>Como funciona</h4>
+        <ul>
+          <li><code>/impeccable init</code> lê o código e escreve <code>PRODUCT.md</code> (para quem é, o que precisa fazer); <code>document</code> gera o <code>DESIGN.md</code> com o sistema visual atual.</li>
+          <li>23 comandos em cinco grupos. <strong>Direção</strong>: bolder, quieter, distill, colorize, typeset, layout, animate, delight, overdrive. <strong>Revisão</strong>: critique, audit. <strong>Acabamento</strong>: polish, harden, clarify, adapt, optimize, onboard. Mais live, generate, shape, extract.</li>
+          <li>Detector com 63 regras determinísticas: roda num hook a cada arquivo de UI editado, no CI (SARIF, anotações do GitHub) e numa extensão do Chrome.</li>
+          <li><strong>Live mode</strong>: overlay no seu dev server; você clica num elemento, alterna variantes e a escolhida é gravada no código.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quando é útil</h4>
+        <ul>
+          <li>Melhorar interfaces que já existem. É onde ele é mais forte, segundo o próprio autor.</li>
+          <li>Revisões de UX (<code>critique</code>, com pontuação por heurísticas) e técnicas (<code>audit</code>: acessibilidade, performance, responsividade, P0 a P3).</li>
+          <li>Barrar regressões visuais no CI de qualquer projeto web.</li>
+          <li>Qualquer stack: Vite, Next, SvelteKit, Astro, Nuxt, HTML puro.</li>
+        </ul>
+        <h4>Ressalvas</h4>
+        <ul>
+          <li>Criar do zero funciona, mas é o "modo difícil"; peça alvos estreitos ("os cards de preço", não "a página").</li>
+          <li>O live mode executa um script opcional do seu <code>package.json</code>: revise antes de usar em repo desconhecido.</li>
+          <li>Algumas regras (como "fonte superusada: Inter") podem colidir com a marca; há ignores com justificativa.</li>
+        </ul>
+      </div>
+    </div>
+    <details>
+      <summary>Instalação</summary>
+<pre><code>npx impeccable install            # aceite o hook de design
+/impeccable init
+/impeccable critique the pricing cards
+npx impeccable detect --sarif src/ &gt; impeccable.sarif   # no CI</code></pre>
+    </details>
+    <div class="verdict">
+      <span class="badge v-rec">Recomendado</span>
+      <p><strong>Vale a pena para quem faz frontend.</strong> É a opção mais completa e mais versátil do tema: serve a qualquer tipo de interface, revisa além de gerar, e o detector determinístico funciona também fora do agente.</p>
+    </div>
+  </article>
+
+  <!-- TASTE -->
+  <article class="skill" id="taste">
+    <div class="skill-head">
+      <h3><a href="https://github.com/Leonxlnx/taste-skill">Taste Skill</a></h3>
+      <span class="repo">Leonxlnx/taste-skill</span>
+    </div>
+    <div class="meta">
+      <span class="stat">★ 128,9k</span><span class="stat">JavaScript</span><span class="stat">MIT</span>
+      <span class="tag">Skill + scripts Node 22</span><span class="tag">Checagem em Chrome headless</span><span class="tag">Stop hook</span>
+    </div>
+    <p class="oneliner">Faz o agente construir sites de empresa no nível de figma.com e x.ai, com direção de arte, fotografia real e uma checagem em navegador antes de entregar.</p>
+    <div class="cols">
+      <div>
+        <h4>Problema que resolve</h4>
+        <p>A landing page genérica de IA. Em vez de regras soltas, a skill entrega um sistema fechado: tokens, layouts testados, fotos licenciadas, ícones de marca reais, e um portão de qualidade que não deixa o agente terminar enquanto houver falha.</p>
+        <h4>Como funciona</h4>
+        <ul>
+          <li>Classifica o negócio (software, gaming, tech, product, service, place) e planeja a página tela por tela.</li>
+          <li>"Sorteia" uma paleta do ramo, um par de fontes do Google e um de 11 layouts de hero testados.</li>
+          <li>Software e tech recebem UI de produto e diagramas; cafés, hotéis e lojas recebem fotografia, tipografia e cor chapada.</li>
+          <li>Shaders e cenas de scroll <strong>só</strong> para tech, gaming e software, com teto de 4 contextos WebGL e fallback estático.</li>
+          <li>Renderiza a página em Chrome headless em 5 larguras e reprova colunas desalinhadas, contraste baixo, texto placeholder, endereço inventado. O portão final roda até 3 rodadas.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quando é útil</h4>
+        <ul>
+          <li>Sites institucionais, landing pages, páginas de produto e de lançamento.</li>
+          <li>Freelancers e agências que entregam site para clientes de setores variados.</li>
+          <li>Quando você quer um resultado bom sem dar direção de arte.</li>
+        </ul>
+        <h4>Ressalvas</h4>
+        <ul>
+          <li>Escopo estreito e opinativo: não é para dashboards, apps ou interfaces densas.</li>
+          <li>Impõe regras fortes (uma seção por tela, rodapé de tela única) que podem não servir à sua marca.</li>
+          <li>Requer Node 22+ e Chrome/Edge/Chromium; ffmpeg opcional. Não usa chaves de API.</li>
+          <li>Skills antigas (minimalist-ui, brutalist, imagegen) migraram para outros repositórios.</li>
+        </ul>
+      </div>
+    </div>
+    <details>
+      <summary>Instalação</summary>
+<pre><code>npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"
+# ou no Claude Code:
+/plugin marketplace add Leonxlnx/taste-skill
+/plugin install taste-skill@taste-skill</code></pre>
+    </details>
+    <div class="verdict">
+      <span class="badge v-sit">Situacional</span>
+      <p><strong>Excelente se você faz sites de empresa e landing pages</strong>: entre as quatro, é a que entrega o melhor resultado "do zero" nesse formato. Fora dele, o Impeccable é mais útil.</p>
+    </div>
+  </article>
+
+  <!-- UUPM -->
+  <article class="skill" id="uupm">
+    <div class="skill-head">
+      <h3><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">UI UX Pro Max</a></h3>
+      <span class="repo">nextlevelbuilder/ui-ux-pro-max-skill</span>
+    </div>
+    <div class="meta">
+      <span class="stat">★ 163,3k</span><span class="stat">Python</span><span class="stat">MIT</span>
+      <span class="tag">Skill + base pesquisável</span><span class="tag">22 stacks</span><span class="tag">Web, mobile e desktop</span>
+    </div>
+    <p class="oneliner">Uma enciclopédia de design pesquisável que gera um design system completo a partir do tipo de produto.</p>
+    <div class="cols">
+      <div>
+        <h4>Problema que resolve</h4>
+        <p>O agente não sabe que um banco não deve ter gradiente roxo neon nem que um spa pede tons suaves. A skill traz conhecimento de design por setor e o aplica antes de começar a codar.</p>
+        <h4>Como funciona</h4>
+        <ul>
+          <li>Base com 80 estilos (51 ativos), 194 paletas, 74 pares de fontes, 25 tipos de gráfico, 141 diretrizes de UX e 194 regras de raciocínio por setor.</li>
+          <li>Para um pedido como "landing page para meu spa", faz 5 buscas paralelas (BM25) e aplica regras de decisão.</li>
+          <li>Entrega um bloco com padrão de página, estilo, cores em hex, tipografia, efeitos, <strong>anti-padrões a evitar</strong> e um checklist pré-entrega (contraste 4.5:1, foco visível, <code>prefers-reduced-motion</code>, breakpoints).</li>
+          <li>Cobre 22 stacks, incluindo SwiftUI, Flutter, Jetpack Compose, WPF e WinUI.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quando é útil</h4>
+        <ul>
+          <li>Começar um design system do zero, sobretudo fora da web (mobile, desktop).</li>
+          <li>Produtos de setores com convenções fortes (saúde, finanças, jurídico).</li>
+          <li>Dashboards: tem recomendações de gráficos.</li>
+          <li>Como checklist de acessibilidade e UX antes de entregar.</li>
+        </ul>
+        <h4>Ressalvas</h4>
+        <ul>
+          <li>É uma base de referência: não renderiza nem verifica o resultado no navegador.</li>
+          <li>Recomendação por setor tende ao clichê (spa = rosa, sálvia e dourado). Útil como piso, não como teto.</li>
+          <li>Os vídeos no README são "inspiração visual", não demonstração da skill, como o próprio autor avisa.</li>
+        </ul>
+      </div>
+    </div>
+    <details>
+      <summary>Instalação</summary>
+<pre><code>/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+/plugin install ui-ux-pro-max@ui-ux-pro-max-skill
+# ou via CLI, para vários agentes:
+npm install -g ui-ux-pro-max-cli &amp;&amp; uipro init --ai claude</code></pre>
+    </details>
+    <div class="verdict">
+      <span class="badge v-sit">Situacional</span>
+      <p><strong>Vale a pena para criar um design system do zero e em plataformas não-web.</strong> Para melhorar o que já existe ou evitar resultado genérico, Impeccable e Taste são mais eficazes. Combina bem com o Impeccable: UUPM define, Impeccable revisa.</p>
+    </div>
+  </article>
+
+  <!-- MWG -->
+  <article class="skill" id="mwg">
+    <div class="skill-head">
+      <h3><a href="https://github.com/googlechrome/modern-web-guidance">Modern Web Guidance</a></h3>
+      <span class="repo">GoogleChrome/modern-web-guidance</span>
+    </div>
+    <div class="meta">
+      <span class="stat">★ 30,5k</span><span class="stat">Apache-2.0</span>
+      <span class="tag">Skill + CLI de busca</span><span class="tag">Sob demanda</span><span class="tag">Chrome, Edge, Firefox e MDN</span>
+    </div>
+    <p class="oneliner">Guias curados pelos times dos navegadores para o agente usar a plataforma web moderna em vez de padrões legados.</p>
+    <div class="cols">
+      <div>
+        <h4>Problema que resolve</h4>
+        <p>Os dados de treino têm muito mais código antigo que moderno. Resultado: o agente escreve JavaScript para posicionar um tooltip (existe Anchor Positioning), monta um modal na mão (existe <code>&lt;dialog&gt;</code> e Popover API) ou instala um polyfill pesado.</p>
+        <h4>Como funciona</h4>
+        <ul>
+          <li>Cobre 280 recursos da plataforma, com dados de compatibilidade: View Transitions, container queries, subgrid, <code>oklch</code>, <code>:user-invalid</code>, <code>scheduler.yield</code>, APIs de IA embutidas no navegador.</li>
+          <li>Um CLI busca e devolve só o guia relevante para o contexto do agente (<code>search</code>, <code>retrieve</code>).</li>
+          <li><code>legacy-scan</code> varre o codebase atrás de padrões que já têm substituto nativo.</li>
+          <li>Os guias passam por evals para cortar o que o modelo já sabe: são feitos para gastar poucos tokens.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quando é útil</h4>
+        <ul>
+          <li>Qualquer projeto web, independente do framework.</li>
+          <li>Modernizar código legado (<code>legacy-scan</code>).</li>
+          <li>Performance (INP, preload) e acessibilidade com APIs nativas.</li>
+          <li>Reduzir dependências de UI (bibliotecas de tooltip, modal, validação).</li>
+        </ul>
+        <h4>Ressalvas</h4>
+        <ul>
+          <li>Não cuida de estética: é sobre <em>como</em> implementar, não sobre a aparência.</li>
+          <li>Recursos muito novos exigem atenção ao público-alvo; os guias indicam fallbacks leves, mas a decisão é sua.</li>
+          <li>Requer Node 22+.</li>
+        </ul>
+      </div>
+    </div>
+    <details>
+      <summary>Instalação</summary>
+<pre><code>npx modern-web-guidance@latest install       # assistente interativo
+# testar sem instalar:
+npx modern-web-guidance@latest search "animate a dialog modal backdrop"
+npx modern-web-guidance@latest legacy-scan .</code></pre>
+    </details>
+    <div class="verdict">
+      <span class="badge v-rec">Recomendado</span>
+      <p><strong>Vale a pena para quem faz web.</strong> Fonte com credibilidade máxima (os próprios navegadores), custo baixo e nenhum conflito com as outras: complementa qualquer skill de estética. Combina com a filosofia do Ponytail (usar o que a plataforma já oferece).</p>
+    </div>
+  </article>
+
+  <!-- Comparativo design -->
+  <div class="compare-block" id="cmp-design">
+    <h3>Comparativo: Impeccable × Taste × UI UX Pro Max × Modern Web Guidance</h3>
+    <div class="table-wrap">
+    <table class="compare">
+      <thead><tr><th></th><th>Impeccable</th><th>Taste Skill</th><th>UI UX Pro Max</th><th>Modern Web Guidance</th></tr></thead>
+      <tbody>
+        <tr><th>Pergunta que responde</th><td>Como melhorar e revisar esta interface?</td><td>Como fazer um site de empresa bonito do zero?</td><td>Qual design system cabe neste produto?</td><td>Qual API moderna usar para isto?</td></tr>
+        <tr><th>Escopo</th><td>Qualquer UI web</td><td>Sites institucionais e landing pages</td><td>Web, mobile e desktop (22 stacks)</td><td>Plataforma web</td></tr>
+        <tr><th>Verifica o resultado?</th><td>Sim: detector com 63 regras + critique/audit</td><td>Sim: Chrome headless em 5 larguras + portão</td><td>Só checklist</td><td><code>legacy-scan</code> do código</td></tr>
+        <tr><th>Determinístico?</th><td>Detector, sim</td><td>Checker, sim</td><td>Busca BM25, sim</td><td>Busca, sim</td></tr>
+        <tr><th>Funciona no CI?</th><td>Sim (SARIF, GitHub)</td><td>Scripts Node, adaptável</td><td>Não</td><td>Scan via CLI</td></tr>
+        <tr><th>Ponto forte</th><td>Iterar no que existe</td><td>Resultado final "de portfólio"</td><td>Amplitude de conhecimento</td><td>Correção técnica, autoridade</td></tr>
+        <tr><th>Ponto fraco</th><td>Do zero exige alvos estreitos</td><td>Muito estreito e opinativo</td><td>Tende ao clichê; não verifica</td><td>Não trata estética</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="pick">
+      <div><b>Dev frontend no dia a dia</b><span>Impeccable + Modern Web Guidance.</span></div>
+      <div><b>Agência ou freelancer de sites</b><span>Taste Skill para criar, Impeccable para ajustar.</span></div>
+      <div><b>App mobile ou desktop</b><span>UI UX Pro Max (as outras são só web).</span></div>
+    </div>
+    <div class="callout" style="--c:var(--t-design)">
+      <p><strong>Evite instalar as três de estética ao mesmo tempo.</strong> Elas dão instruções diferentes para a mesma decisão (paleta, tipografia, layout), e o agente pode misturá-las. Escolha uma como "diretora de arte" e use as outras sob demanda.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     TEMA 5 — SEGURANÇA E CONFORMIDADE
+     ===================================================================== -->
+<section class="theme t-sec" id="seguranca">
+  <div class="theme-head">
+    <p class="kicker">Tema 5</p>
+    <h2>Segurança e conformidade</h2>
+    <p>Duas skills, dois problemas vizinhos: <strong>vulnerabilidades</strong> (alguém consegue explorar o código?) e <strong>privacidade</strong> (o tratamento de dados pessoais está dentro da lei?). Ambas trabalham sobre o repositório e ambas avisam com clareza o que não conseguem garantir.</p>
+  </div>
+
+  <!-- SECURITY AUDIT -->
+  <article class="skill" id="security-audit">
+    <div class="skill-head">
+      <h3><a href="https://github.com/cloudflare/security-audit-skill">Security Audit</a></h3>
+      <span class="repo">cloudflare/security-audit-skill</span>
+    </div>
+    <div class="meta">
+      <span class="stat">★ 86,9k</span><span class="stat">JavaScript</span><span class="stat">MIT</span>
+      <span class="tag">Skill multiagente</span><span class="tag">Sob demanda + CI</span><span class="tag">Exige subagentes</span>
+    </div>
+    <p class="oneliner">A skill que deu origem ao sistema de descoberta de vulnerabilidades da Cloudflare: transforma o agente num auditor de segurança.</p>
+    <div class="cols">
+      <div>
+        <h4>Problema que resolve</h4>
+        <p>Pedir "procure vulnerabilidades" a um agente gera uma lista rasa e cheia de falsos positivos. Aqui o trabalho é dividido em unidades, revisado em paralelo e cada achado passa por uma segunda checagem independente.</p>
+        <h4>Como funciona</h4>
+        <ul>
+          <li><strong>Auditoria completa</strong>: um revisor só-leitura por unidade (cerca de 12 arquivos), em paralelo. Depois, segunda checagem de cada achado, passe entre unidades, ciclo de vida (estados expirados ainda aceitos), entry points, dependências com advisories OSV e análise de alcançabilidade, busca de variantes, histórico do git.</li>
+          <li><strong>Diff review</strong>: um agente por PR, usando o baseline da última auditoria para não repetir achados antigos nem bloquear merge por eles.</li>
+          <li><strong>Auditoria em seis fases</strong>: 120 a 150 agentes isolados, 6 a 9 horas, com reprodução em sandbox.</li>
+          <li>Também gera um <code>THREAT-MODEL.md</code> inicial. Saídas em markdown, JSON e SARIF.</li>
+          <li>Pede permissão antes de iniciar agentes, consultar a base de advisories ou baixar código de dependências.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quando é útil</h4>
+        <ul>
+          <li>Antes de releases e depois de features grandes.</li>
+          <li>Código sensível: autenticação, pagamentos, sessões, multi-tenant.</li>
+          <li>CI: diff review em cada PR e auditoria incremental noturna (cerca de 16 a 20% dos tokens de uma completa).</li>
+          <li>Times sem um especialista de segurança dedicado.</li>
+        </ul>
+        <h4>Ressalvas</h4>
+        <ul>
+          <li>Custa: <strong>US$ 17 a 51 e 1 a 2,5 h</strong> para um repositório médio em esforço médio, segundo as medições do README.</li>
+          <li>Achados são "pistas fortes, não prova": o modo padrão não executa código. Confirme antes de agir.</li>
+          <li>Não é determinístico: uma execução encontra cerca de metade do que execuções repetidas encontram juntas. Para código crítico, rode duas vezes.</li>
+          <li>Mantenha relatórios e baseline privados: eles listam falhas ainda abertas.</li>
+        </ul>
+      </div>
+    </div>
+    <details>
+      <summary>Instalação e uso</summary>
+<pre><code>git clone https://github.com/cloudflare/security-audit-skill.git ~/src/security-audit-skill
+cp -rL ~/src/security-audit-skill/skills/security-audit ~/.claude/skills/security-audit
+# no agente:
+security audit this codebase
+security review of this branch against main
+write a threat model file for this repository</code></pre>
+      <p>Copie em vez de criar link simbólico: uma skill que muda durante a auditoria mistura duas versões.</p>
+    </details>
+    <div class="verdict">
+      <span class="badge v-rec">Recomendado</span>
+      <p><strong>Vale a pena para qualquer projeto em produção.</strong> Metodologia séria, origem confiável e honesta sobre custo e limites. Comece com uma auditoria completa (ela cria o baseline) e depois deixe o diff review no CI.</p>
+    </div>
+  </article>
+
+  <!-- LGPD -->
+  <article class="skill" id="lgpd">
+    <div class="skill-head">
+      <h3><a href="https://github.com/goul4rt/lgpd-skills">LGPD Skills</a></h3>
+      <span class="repo">goul4rt/lgpd-skills</span>
+    </div>
+    <div class="meta">
+      <span class="stat">★ 365</span><span class="stat">TypeScript</span><span class="stat">MIT</span>
+      <span class="tag">1 maestro + 18 sub-skills</span><span class="tag">Em português</span><span class="tag">Normas até nov/2026</span>
+    </div>
+    <p class="oneliner">Um kit de engenharia de privacidade para a LGPD, as resoluções da ANPD e o ECA Digital: diagnostica, implementa controles e mantém a documentação viva no repositório.</p>
+    <div class="cols">
+      <div>
+        <h4>Problema que resolve</h4>
+        <p>Adequação à LGPD costuma virar uma planilha desconectada do código. Aqui o agente lê o que o sistema faz de verdade (schemas, rotas, SDKs, cookies, permissões mobile, IaC), aponta as lacunas e escreve código e documentos.</p>
+        <h4>Como funciona</h4>
+        <ul>
+          <li>O maestro <code>lgpd-audit</code> escolhe um pipeline: <strong>A</strong> projeto novo (privacy by design), <strong>B</strong> legado em produção, <strong>C</strong> híbrido, <strong>D</strong> incidente ativo.</li>
+          <li>O pipeline D pula a burocracia: registra T+0, guia contenção e preservação de evidência e avalia os prazos da Res. 15/2024.</li>
+          <li>Sub-skills implementam código: ledger de consentimento orientado a eventos, rotas para direitos do titular, criptografia de campo AES-256-GCM, blind index HMAC, trilha de auditoria em hash chain, anonimização com k-anonymity.</li>
+          <li>Também redigem ROPA, RIPD, LIA, política de privacidade, avaliação de fornecedores e de transferência internacional.</li>
+          <li>Tudo fica versionado em <code>.lgpd/</code>, com checkpoints obrigatórios para validação humana.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quando é útil</h4>
+        <ul>
+          <li>Qualquer software brasileiro que trate dados pessoais.</li>
+          <li>Startups e pequenas empresas (há trilha simplificada para agentes de pequeno porte, Res. 2/2022).</li>
+          <li>Produtos com crianças e adolescentes (ECA Digital, Lei 15.211/2025).</li>
+          <li>Na hora de um incidente: o fast-path é útil por si só.</li>
+          <li>Preparar material técnico para o DPO e o jurídico revisarem.</li>
+        </ul>
+        <h4>Ressalvas</h4>
+        <ul>
+          <li>Não certifica conformidade, e o README diz isso com clareza: contratos assinados, processos humanos e produção na nuvem ficam fora do alcance.</li>
+          <li>Projeto pequeno e jovem (365 estrelas): revise o código gerado com o mesmo rigor de um PR de terceiro.</li>
+          <li>Algumas implementações assumem Prisma e SQL.</li>
+          <li>Normas mudam; confira a data de revisão (atual: nov/2026).</li>
+        </ul>
+      </div>
+    </div>
+    <details>
+      <summary>Instalação</summary>
+<pre><code>/plugin marketplace add goul4rt/lgpd-skills
+/plugin install lgpd-skills@lgpd-skills
+# ou qualquer agente:
+npx skills add goul4rt/lgpd-skills
+# no agente:
+faça um diagnóstico de privacidade e LGPD deste projeto</code></pre>
+    </details>
+    <div class="verdict">
+      <span class="badge v-rec">Recomendado</span>
+      <p><strong>Para empresas brasileiras com dados pessoais, vale muito a pena</strong> e não tem concorrente equivalente. Use como acelerador técnico, com validação obrigatória do encarregado e do jurídico. Fora do Brasil, não se aplica.</p>
+    </div>
+  </article>
+
+  <!-- Comparativo segurança -->
+  <div class="compare-block" id="cmp-seguranca">
+    <h3>Comparativo: Security Audit × LGPD Skills</h3>
+    <p>São complementares, não concorrentes. Um vazamento de dados é ao mesmo tempo uma vulnerabilidade (Security Audit) e um incidente regulatório (LGPD Skills).</p>
+    <div class="table-wrap">
+    <table class="compare">
+      <thead><tr><th></th><th>Security Audit (Cloudflare)</th><th>LGPD Skills</th></tr></thead>
+      <tbody>
+        <tr><th>Pergunta</th><td>Dá para explorar este código?</td><td>O tratamento de dados está dentro da lei?</td></tr>
+        <tr><th>Saída</th><td>Achados com caminho de ataque, impacto e correção</td><td>Mapa de dados, lacunas priorizadas, código e documentos</td></tr>
+        <tr><th>Implementa correções?</th><td>Sugere; não aplica</td><td>Sim: consentimento, DSAR, criptografia, retenção</td></tr>
+        <tr><th>CI</th><td>Sim (diff review com baseline)</td><td>Testes de regressão normativos no próprio kit</td></tr>
+        <tr><th>Custo</th><td>Alto (dezenas de agentes)</td><td>Moderado (pipeline sequencial com checkpoints)</td></tr>
+        <tr><th>Onde se tocam</th><td colspan="2">Criptografia, logs de auditoria e resposta a incidentes. Rode o Security Audit para achar a falha e o <code>lgpd-incident-response</code> para os prazos e o registro junto à ANPD.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     TEMA 6 — DIAGRAMAS E VÍDEO
+     ===================================================================== -->
+<section class="theme t-visual" id="visual">
+  <div class="theme-head">
+    <p class="kicker">Tema 6</p>
+    <h2>Diagramas, explicações e vídeo</h2>
+    <p>Skills que produzem artefatos para <strong>pessoas</strong>, não para o agente: diagramas para entender um sistema, páginas que respondem uma pergunta, vídeos para explicar ou divulgar.</p>
+  </div>
+
+  <!-- ARCHIFY -->
+  <article class="skill" id="archify">
+    <div class="skill-head">
+      <h3><a href="https://github.com/tt-a1i/archify">Archify</a></h3>
+      <span class="repo">tt-a1i/archify</span>
+    </div>
+    <div class="meta">
+      <span class="stat">★ 109,5k</span><span class="stat">JavaScript</span><span class="stat">Apache-2.0</span>
+      <span class="tag">Skill + renderizador</span><span class="tag">HTML autocontido</span><span class="tag">10 tipos de diagrama</span>
+    </div>
+    <p class="oneliner">Transforma uma ideia, um plano ou um repositório num diagrama interativo ou numa resposta de uma página.</p>
+    <div class="cols">
+      <div>
+        <h4>Problema que resolve</h4>
+        <p>Explicar arquitetura com texto é ruim, e diagramas feitos à mão envelhecem. O Archify gera diagramas a partir de uma descrição ou do próprio código, num HTML que qualquer pessoa abre sem instalar nada.</p>
+        <h4>Como funciona</h4>
+        <ul>
+          <li>10 tipos de diagrama (arquitetura, sequência, workflow, árvore e outros), iterados por conversa: "adicione autenticação", "destaque o caminho de cache miss".</li>
+          <li><strong>Explainer</strong>: resposta de uma página, conclusão primeiro, um painel por pergunta, fontes numeradas e trechos de código fixados num commit.</li>
+          <li><strong>Architecture Diagnosis</strong>: ciclos de dependência, acoplamento, hotspots de complexidade e quebras de camada, ligados ao código-fonte (JS/TS, Python, Java, Go, Rust, C/C++).</li>
+          <li><strong>Story mode</strong>: roteiro guiado com legendas, exportável como vídeo 1080p60.</li>
+          <li><strong>PR walkthrough</strong>: marca no diagrama o que mudou e anexa ao PR do GitHub ou MR do GitLab.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quando é útil</h4>
+        <ul>
+          <li>Documentação de arquitetura e onboarding.</li>
+          <li>Revisão de PRs grandes: o revisor vê o impacto no sistema.</li>
+          <li>Explicar diagnósticos (ex.: "por que o P99 subiu") a stakeholders.</li>
+          <li>Planejamento: começa de uma descrição, sem repositório.</li>
+        </ul>
+        <h4>Ressalvas</h4>
+        <ul>
+          <li>Feito para humanos lerem; para o agente consultar a estrutura, o Graphify é mais adequado.</li>
+          <li>Sem edição visual WYSIWYG nem importação automática de Mermaid.</li>
+          <li>No modo padrão ("offer"), sugere um explainer uma vez por conversa; dá para silenciar ou tornar proativo.</li>
+          <li>O README tem patrocínios de revendedores de API com preços muito abaixo dos oficiais. Não têm relação com a skill; trate com cautela.</li>
+        </ul>
+      </div>
+    </div>
+    <details>
+      <summary>Instalação</summary>
+<pre><code># peça ao agente:
+Install Archify for me by reading https://raw.githubusercontent.com/tt-a1i/archify/main/llms.txt
+# depois:
+Use Archify to diagram a web request: Browser calls the API, the API checks Redis,
+and a cache miss queries PostgreSQL and fills the cache.</code></pre>
+      <p>A instalação "por instruções" faz o agente seguir um arquivo remoto: leia o <code>llms.txt</code> antes.</p>
+    </details>
+    <div class="verdict">
+      <span class="badge v-sit">Situacional</span>
+      <p><strong>Vale a pena para quem documenta, revisa PRs ou explica sistemas a outras pessoas.</strong> O diagnóstico de arquitetura embutido é um bônus forte. Se você só programa sozinho, o uso será esporádico.</p>
+    </div>
+  </article>
+
+  <!-- HYPERFRAMES -->
+  <article class="skill" id="hyperframes">
+    <div class="skill-head">
+      <h3><a href="https://github.com/heygen-com/hyperframes">HyperFrames</a></h3>
+      <span class="repo">heygen-com/hyperframes</span>
+    </div>
+    <div class="meta">
+      <span class="stat">★ 101,8k</span><span class="stat">TypeScript</span><span class="stat">Apache-2.0</span>
+      <span class="tag">Framework + skills + CLI</span><span class="tag">~450 blocos prontos</span><span class="tag">Studio grátis / Pro US$ 25/mês</span>
+    </div>
+    <p class="oneliner">O editor de vídeo com IA da HeyGen: você (ou o agente) escreve HTML, CSS e JS, e ele renderiza um MP4 determinístico.</p>
+    <div class="cols">
+      <div>
+        <h4>Problema que resolve</h4>
+        <p>Fazer vídeo exige After Effects ou um editor, e o resultado não é versionável nem automatizável. Aqui o vídeo é código: o agente cria, você pede "título maior" ou "corte mais rápido" e só aquilo muda.</p>
+        <h4>Como funciona</h4>
+        <ul>
+          <li>Framework open source que transforma HTML, CSS, JS, mídia e animações em MP4 quadro a quadro. Sem React.</li>
+          <li>Skills: <code>/hyperframes</code> (base), <code>/reverse-any-video</code> (recria um vídeo como projeto editável), <code>/style-sampling</code> (cinco estilos de série prontos), <code>/slideshow</code>, <code>/figma</code>, <code>/remotion-to-hyperframes</code>.</li>
+          <li>Catálogo com cerca de 450 blocos (transições, legendas, gráficos, mapas, 3D).</li>
+          <li>CLI: <code>init</code>, <code>preview</code>, <code>render</code>; renderização na nuvem ou em AWS Lambda.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quando é útil</h4>
+        <ul>
+          <li>Vídeos de lançamento, demos de produto, tutoriais.</li>
+          <li>Changelog e PR walkthrough em vídeo, com diff animado e narração.</li>
+          <li>Visualizações de dados animadas, mapas, legendas cinéticas.</li>
+          <li>Pipelines automáticos de conteúdo (vídeo gerado por código).</li>
+          <li>Migrar um projeto Remotion.</li>
+        </ul>
+        <h4>Ressalvas</h4>
+        <ul>
+          <li>Nicho: se você não produz vídeo, não serve para nada.</li>
+          <li>Renderizar exige recursos locais (navegador headless, ffmpeg).</li>
+          <li>Mídia gerada (voz, música, avatar, vídeo) depende de modelos e créditos da HeyGen; o framework em si é grátis.</li>
+          <li>Skills da comunidade são mantidas por terceiros: revise antes de usar.</li>
+        </ul>
+      </div>
+    </div>
+    <details>
+      <summary>Instalação</summary>
+<pre><code>npx skills add heygen-com/hyperframes        # escolha "Core Skills"
+# ou
+claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes
+# no agente:
+Using /hyperframes, create a 10-second product intro with a fade-in title.</code></pre>
+    </details>
+    <div class="verdict">
+      <span class="badge v-sit">Situacional</span>
+      <p><strong>Excelente se você produz vídeo, irrelevante se não.</strong> Para devs que precisam de vídeos de produto ou de conteúdo técnico, é a forma mais natural de fazer isso com um agente de código, e o núcleo é open source.</p>
+    </div>
+  </article>
+
+  <!-- Comparativo visual -->
+  <div class="compare-block" id="cmp-visual">
+    <h3>Comparativo: Archify × Graphify × HyperFrames</h3>
+    <p>O Archify fica entre os outros dois: lê código como o Graphify e exporta vídeo como o HyperFrames, mas com outro objetivo.</p>
+    <div class="table-wrap">
+    <table class="compare">
+      <thead><tr><th></th><th>Archify</th><th>Graphify</th><th>HyperFrames</th></tr></thead>
+      <tbody>
+        <tr><th>Público</th><td>Pessoas (time, stakeholders)</td><td>O agente (e você, no graph.html)</td><td>Audiência de vídeo</td></tr>
+        <tr><th>Lê o código?</th><td>Sim, para diagramas e diagnóstico</td><td>Sim, AST completo</td><td>Não (lê PRs e docs para roteiro)</td></tr>
+        <tr><th>Saída</th><td>HTML interativo, PNG/PDF, vídeo do diagrama</td><td>Grafo consultável</td><td>MP4 de qualquer tipo</td></tr>
+        <tr><th>Vídeo</th><td>Narrativa de um diagrama</td><td>Não</td><td>Vídeo completo: mídia, voz, música</td></tr>
+        <tr><th>Escolha se...</th><td>Precisa explicar um sistema</td><td>Precisa que o agente entenda o sistema</td><td>Precisa produzir vídeo</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     STACKS
+     ===================================================================== -->
+<section class="block" id="stacks">
+  <h2>Stacks recomendadas por perfil</h2>
+  <p class="lead">Combinações que se complementam sem disputar a mesma função. A ordem indica prioridade de instalação.</p>
+  <div class="stacks">
+    <div class="stack">
+      <h3>Base para qualquer dev</h3>
+      <p class="who">Usa agente de código todo dia, quer gastar menos e receber código melhor.</p>
+      <ol>
+        <li><strong>RTK</strong>: economia passiva, risco zero.</li>
+        <li><strong>Ponytail</strong>: menos código, sem perder segurança.</li>
+        <li><strong>Modern Web Guidance</strong>, se trabalha com web.</li>
+      </ol>
+    </div>
+    <div class="stack">
+      <h3>Features grandes e autonomia</h3>
+      <p class="who">Delega features inteiras e deixa o agente trabalhando por horas.</p>
+      <ol>
+        <li><strong>Superpowers</strong>: processo, planos e TDD.</li>
+        <li><strong>RTK</strong> + <strong>Context Mode</strong>: sessões longas sem estourar o contexto.</li>
+        <li><strong>Security Audit</strong> (diff review) antes do merge.</li>
+      </ol>
+    </div>
+    <div class="stack">
+      <h3>Frontend e produto</h3>
+      <p class="who">Constrói interfaces e quer fugir do visual genérico de IA.</p>
+      <ol>
+        <li><strong>Impeccable</strong>, com o hook de design ligado.</li>
+        <li><strong>Modern Web Guidance</strong>.</li>
+        <li><strong>Taste Skill</strong> para landing pages, ou <strong>UI UX Pro Max</strong> para apps mobile e desktop.</li>
+      </ol>
+    </div>
+    <div class="stack">
+      <h3>Codebase grande ou legado</h3>
+      <p class="who">Muitos módulos, pouca documentação, gente entrando no projeto.</p>
+      <ol>
+        <li><strong>Graphify</strong>: o mapa para o agente.</li>
+        <li><strong>Archify</strong>: o mapa e o diagnóstico para as pessoas.</li>
+        <li><strong>ai-memory</strong>, se houver vários agentes ou pessoas.</li>
+      </ol>
+    </div>
+    <div class="stack">
+      <h3>Empresa brasileira com dados pessoais</h3>
+      <p class="who">SaaS, e-commerce, saúde, fintech: qualquer produto sujeito à LGPD.</p>
+      <ol>
+        <li><strong>LGPD Skills</strong>: diagnóstico (pipeline B ou C) e controles.</li>
+        <li><strong>Security Audit</strong>: auditoria completa e depois diff review no CI.</li>
+        <li><strong>Ponytail</strong>: o <code>/ponytail-review</code> reforça segurança no dia a dia.</li>
+      </ol>
+    </div>
+    <div class="stack">
+      <h3>Pagando API por token</h3>
+      <p class="who">Conta de API alta e foco em custo.</p>
+      <ol>
+        <li><strong>Caveman</strong> completo (Read less + voz) <em>ou</em> <strong>RTK + Context Mode</strong>. Escolha um caminho e meça.</li>
+        <li><strong>Ponytail</strong>: menos código também é menos token.</li>
+        <li>Meça antes e depois com <code>rtk gain</code>, <code>/ctx-stats</code> ou <code>caveman status</code>.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     CONFLITOS
+     ===================================================================== -->
+<section class="block" id="conflitos">
+  <h2>Conflitos, sobreposições e cuidados</h2>
+  <p class="lead">Instalar tudo não é a melhor estratégia. Várias destas ferramentas interceptam o mesmo ponto do fluxo ou dão instruções concorrentes ao modelo.</p>
+  <ul class="warnings">
+    <li><strong>Três interceptadores de saída</strong>RTK (comando), Context Mode (tool call) e Caveman Read less (tráfego de API) atuam sobre os mesmos dados. Empilhar os três pode gerar compressão em dobro e comportamento difícil de diagnosticar. Escolha um caminho principal e meça; RTK + Context Mode é a combinação de menor atrito.</li>
+    <li><strong>Dois orquestradores de tarefa</strong>Superpowers (subagent-driven-development) e Ponytail (<code>/ponytail-task-to-pr</code>) levam uma tarefa até o PR, cada um do seu jeito. Use um como fluxo principal.</li>
+    <li><strong>Regras redundantes custam contexto</strong>Karpathy Skills repete o que Ponytail e Superpowers já cobrem. Cada arquivo de regras always-on ocupa tokens em todo turno.</li>
+    <li><strong>Diretores de arte concorrentes</strong>Impeccable, Taste e UI UX Pro Max opinam sobre paleta, tipografia e layout. Com os três ativos, o agente mistura recomendações.</li>
+    <li><strong>Hooks são código rodando na sua máquina</strong>RTK, Context Mode, Caveman, Ponytail, Impeccable, ai-memory e Superpowers instalam hooks. Instale só das fontes oficiais (vários READMEs alertam sobre cópias falsas: <code>graphifyy</code> no PyPI, crate "rtk" homônimo, cópias do Ponytail com <code>.exe</code>) e leia o que cada hook faz.</li>
+    <li><strong>Instalação "por instruções"</strong>Archify e Security Audit pedem que o agente leia um arquivo e se instale sozinho. É prático, mas significa executar instruções de um arquivo remoto: leia-o antes.</li>
+    <li><strong>Benchmarks dos autores</strong>Quase todos os números deste documento vêm dos próprios projetos, com metodologias diferentes e amostras pequenas. Use como ordem de grandeza, não como promessa. As exceções com validação externa são o Caveman (Adobe, JetBrains, Elastic) e as medições de custo do Security Audit.</li>
+  </ul>
+</section>
+
+<footer class="colophon">
+  <p>Fontes: READMEs e metadados públicos dos 16 repositórios listados em <code>skills_analyze.md</code>, consultados em 13/12/2026. Vereditos e comparativos são análise editorial, não testes de bancada.</p>
+  <p>HTML e CSS puros, sem JavaScript. Respeita tema claro/escuro do sistema e imprime sem o sumário lateral.</p>
+</footer>
+
+</main>
+</div>
+</body>
+</html>
