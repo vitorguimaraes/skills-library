@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biblioteca de Skills para Agentes de Código</title>
-<meta name="description" content="Análise de 16 skills e plugins para agentes de código (Claude Code, Codex, Cursor...), separados por tema, com comparativos e vereditos.">
+<meta name="description" content="Análise de 17 skills e plugins para agentes de código (Claude Code, Codex, Cursor...), separados por tema, com comparativos e vereditos.">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -46,6 +46,7 @@
         <li><a href="#taste">Taste Skill</a></li>
         <li><a href="#uupm">UI UX Pro Max</a></li>
         <li><a href="#mwg">Modern Web Guidance</a></li>
+        <li><a href="#wdg">Web Design Guidelines</a></li>
         <li><a href="#cmp-design">Comparativo</a></li>
       </ol>
     </li>
@@ -74,9 +75,9 @@
 <header class="masthead">
   <p class="kicker">Análise de skills · dezembro de 2026</p>
   <h1>Biblioteca de Skills para Agentes de Código</h1>
-  <p class="deck">Dezesseis skills e plugins para Claude Code, Codex, Cursor e afins, agrupados em seis temas. Para cada um: o problema que resolve, como funciona, quando é útil, as ressalvas e se vale a pena instalar. No fim de cada tema há um comparativo entre as opções parecidas.</p>
+  <p class="deck">Dezessete skills e plugins para Claude Code, Codex, Cursor e afins, agrupados em seis temas. Para cada um: o problema que resolve, como funciona, quando é útil, as ressalvas e se vale a pena instalar. No fim de cada tema há um comparativo entre as opções parecidas.</p>
   <ul class="facts">
-    <li><strong>16</strong>repositórios analisados</li>
+    <li><strong>17</strong>repositórios analisados</li>
     <li><strong>6</strong>temas</li>
     <li><strong>7</strong>comparativos</li>
     <li><strong>13/12/2026</strong>data dos dados</li>
@@ -106,6 +107,7 @@
       <tr><th><a href="#taste">Taste Skill</a></th><td><span class="dot" style="--c:var(--t-design)"></span> Design</td><td>Skill + scripts Node</td><td class="num">128,9k</td><td><span class="badge v-sit">Situacional</span></td><td>Sites institucionais com direção de arte, fotos reais e checagem em navegador.</td></tr>
       <tr><th><a href="#uupm">UI UX Pro Max</a></th><td><span class="dot" style="--c:var(--t-design)"></span> Design</td><td>Skill + base de dados</td><td class="num">163,3k</td><td><span class="badge v-sit">Situacional</span></td><td>Base pesquisável de estilos, paletas e fontes que gera um design system por setor.</td></tr>
       <tr><th><a href="#mwg">Modern Web Guidance</a></th><td><span class="dot" style="--c:var(--t-design)"></span> Design</td><td>Skill + CLI de busca</td><td class="num">30,5k</td><td><span class="badge v-rec">Recomendado</span></td><td>Guias oficiais (Chrome, Edge, Firefox, MDN) para usar APIs modernas da web.</td></tr>
+      <tr><th><a href="#wdg">Web Design Guidelines</a></th><td><span class="dot" style="--c:var(--t-design)"></span> Design</td><td>Skill (checklist)</td><td class="num">35,9k</td><td><span class="badge v-opt">Opcional</span></td><td>Revisa o código de interface contra o checklist da Vercel e aponta arquivo e linha.</td></tr>
       <tr><th><a href="#security-audit">Security Audit</a></th><td><span class="dot" style="--c:var(--t-sec)"></span> Segurança</td><td>Skill multiagente</td><td class="num">86,9k</td><td><span class="badge v-rec">Recomendado</span></td><td>Auditoria de segurança com revisores paralelos e verificação independente (Cloudflare).</td></tr>
       <tr><th><a href="#lgpd">LGPD Skills</a></th><td><span class="dot" style="--c:var(--t-sec)"></span> Segurança</td><td>19 skills orquestradas</td><td class="num">365</td><td><span class="badge v-rec">Recomendado</span></td><td>Engenharia de privacidade para LGPD, normas da ANPD e ECA Digital.</td></tr>
       <tr><th><a href="#archify">Archify</a></th><td><span class="dot" style="--c:var(--t-visual)"></span> Visual</td><td>Skill + renderizador</td><td class="num">109,5k</td><td><span class="badge v-sit">Situacional</span></td><td>Diagramas interativos, páginas explicativas e PR walkthroughs em HTML.</td></tr>
@@ -729,7 +731,7 @@ graphify path "FastAPI" "ModelField"</code></pre>
   <div class="theme-head">
     <p class="kicker">Tema 4</p>
     <h2>Design e frontend</h2>
-    <p>Peça uma página a um agente sem orientação e você recebe sempre a mesma: fonte Inter, gradiente roxo-azul, cards dentro de cards, um ícone em quadrado arredondado sobre cada título. E, por baixo, JavaScript pesado para coisas que a plataforma já faz. Três skills deste tema atacam a <strong>estética</strong>; uma ataca a <strong>correção técnica</strong>.</p>
+    <p>Peça uma página a um agente sem orientação e você recebe sempre a mesma: fonte Inter, gradiente roxo-azul, cards dentro de cards, um ícone em quadrado arredondado sobre cada título. E, por baixo, JavaScript pesado para coisas que a plataforma já faz. Três skills deste tema atacam a <strong>estética</strong>; duas atacam a <strong>correção técnica</strong>, uma na hora de implementar e outra na revisão.</p>
   </div>
 
   <!-- IMPECCABLE -->
@@ -833,7 +835,7 @@ npx impeccable detect --sarif src/ &gt; impeccable.sarif   # no CI</code></pre>
     </details>
     <div class="verdict">
       <span class="badge v-sit">Situacional</span>
-      <p><strong>Excelente se você faz sites de empresa e landing pages</strong>: entre as quatro, é a que entrega o melhor resultado "do zero" nesse formato. Fora dele, o Impeccable é mais útil.</p>
+      <p><strong>Excelente se você faz sites de empresa e landing pages</strong>: entre as skills deste tema, é a que entrega o melhor resultado "do zero" nesse formato. Fora dele, o Impeccable é mais útil.</p>
     </div>
   </article>
 
@@ -941,20 +943,72 @@ npx modern-web-guidance@latest legacy-scan .</code></pre>
     </div>
   </article>
 
+  <!-- WDG -->
+  <article class="skill" id="wdg">
+    <div class="skill-head">
+      <h3><a href="https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md">Web Design Guidelines</a></h3>
+      <span class="repo">vercel-labs/agent-skills</span>
+    </div>
+    <div class="meta">
+      <span class="stat">★ 35,9k (coleção inteira)</span><span class="stat">Markdown</span><span class="stat">MIT segundo o README (GitHub não detecta licença)</span>
+      <span class="tag">Skill de revisão</span><span class="tag">Sob demanda</span><span class="tag">1 de 8 skills da coleção</span>
+    </div>
+    <p class="oneliner">O checklist de interface da Vercel: o agente lê o seu código de UI e devolve os problemas no formato <code>arquivo:linha</code>.</p>
+    <div class="cols">
+      <div>
+        <h4>Problema que resolve</h4>
+        <p>Telas que parecem prontas e falham nos detalhes: botão só com ícone sem nome acessível, foco invisível, <code>transition: all</code>, imagem sem dimensões. Um "revise minha UI" sem critérios rende opinião genérica.</p>
+        <h4>Como funciona</h4>
+        <ul>
+          <li>Um <code>SKILL.md</code> curto manda ler <code>references/command.md</code>: cerca de 90 regras em 16 categorias (acessibilidade, foco, formulários, animação, tipografia, desempenho, navegação, toque, temas, i18n) e uma lista de anti-padrões.</li>
+          <li>Você passa arquivos ou um padrão; a saída é agrupada por arquivo, curta e sem preâmbulo.</li>
+          <li>As regras vão junto com a skill, presas a um commit e com SHA-256 (desde 09/11/2026; antes eram baixadas do <code>main</code> a cada revisão). O hash conferiu em 13/12/2026.</li>
+          <li>Sem hooks, scripts ou rede: são 8 KB de texto, carregados só na revisão.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quando é útil</h4>
+        <ul>
+          <li>Antes de abrir um PR que mexe na interface.</li>
+          <li>Uma passada de acessibilidade e UX num código que já existe.</li>
+          <li>Quem quer revisão sem instalar hook nem serviço.</li>
+          <li>Projetos React ou Next.js com Tailwind, o alvo natural das regras.</li>
+        </ul>
+        <h4>Ressalvas</h4>
+        <ul>
+          <li>Parte das regras é de React (hidratação, <code>useState</code>, <code>onKeyDown</code>, <code>virtua</code>): em outros frameworks é preciso traduzir ou ignorar.</li>
+          <li>As regras de texto pensam em inglês (Title Case, <code>&amp;</code>, evitar primeira pessoa) e atrapalham numa interface em português.</li>
+          <li>Só lê o código: não abre o navegador nem mede contraste.</li>
+          <li>Não há detector determinístico; o resultado depende de o modelo aplicar o checklist. Atualizar as regras é manual.</li>
+        </ul>
+      </div>
+    </div>
+    <details>
+      <summary>Instalação</summary>
+<pre><code>npx skills add vercel-labs/agent-skills --skill web-design-guidelines   # Node 22.20+
+# no agente:
+/web-design-guidelines src/components</code></pre>
+    </details>
+    <div class="verdict">
+      <span class="badge v-opt">Opcional</span>
+      <p><strong>Vale a pena como revisão barata se você não usa o Impeccable.</strong> Com ele (<code>audit</code> e detector), a sobreposição é grande. Rende mais em React; em outras stacks, diga no <code>AGENTS.md</code> quais regras ignorar.</p>
+    </div>
+  </article>
+
   <!-- Comparativo design -->
   <div class="compare-block" id="cmp-design">
-    <h3>Comparativo: Impeccable × Taste × UI UX Pro Max × Modern Web Guidance</h3>
+    <h3>Comparativo: Impeccable × Taste × UI UX Pro Max × Modern Web Guidance × Web Design Guidelines</h3>
     <div class="table-wrap">
     <table class="compare">
-      <thead><tr><th></th><th>Impeccable</th><th>Taste Skill</th><th>UI UX Pro Max</th><th>Modern Web Guidance</th></tr></thead>
+      <thead><tr><th></th><th>Impeccable</th><th>Taste Skill</th><th>UI UX Pro Max</th><th>Modern Web Guidance</th><th>Web Design Guidelines</th></tr></thead>
       <tbody>
-        <tr><th>Pergunta que responde</th><td>Como melhorar e revisar esta interface?</td><td>Como fazer um site de empresa bonito do zero?</td><td>Qual design system cabe neste produto?</td><td>Qual API moderna usar para isto?</td></tr>
-        <tr><th>Escopo</th><td>Qualquer UI web</td><td>Sites institucionais e landing pages</td><td>Web, mobile e desktop (22 stacks)</td><td>Plataforma web</td></tr>
-        <tr><th>Verifica o resultado?</th><td>Sim: detector com 63 regras + critique/audit</td><td>Sim: Chrome headless em 5 larguras + portão</td><td>Só checklist</td><td><code>legacy-scan</code> do código</td></tr>
-        <tr><th>Determinístico?</th><td>Detector, sim</td><td>Checker, sim</td><td>Busca BM25, sim</td><td>Busca, sim</td></tr>
-        <tr><th>Funciona no CI?</th><td>Sim (SARIF, GitHub)</td><td>Scripts Node, adaptável</td><td>Não</td><td>Scan via CLI</td></tr>
-        <tr><th>Ponto forte</th><td>Iterar no que existe</td><td>Resultado final "de portfólio"</td><td>Amplitude de conhecimento</td><td>Correção técnica, autoridade</td></tr>
-        <tr><th>Ponto fraco</th><td>Do zero exige alvos estreitos</td><td>Muito estreito e opinativo</td><td>Tende ao clichê; não verifica</td><td>Não trata estética</td></tr>
+        <tr><th>Pergunta que responde</th><td>Como melhorar e revisar esta interface?</td><td>Como fazer um site de empresa bonito do zero?</td><td>Qual design system cabe neste produto?</td><td>Qual API moderna usar para isto?</td><td>O que está errado neste código de interface?</td></tr>
+        <tr><th>Escopo</th><td>Qualquer UI web</td><td>Sites institucionais e landing pages</td><td>Web, mobile e desktop (22 stacks)</td><td>Plataforma web</td><td>UI web, com viés de React</td></tr>
+        <tr><th>Verifica o resultado?</th><td>Sim: detector com 63 regras + critique/audit</td><td>Sim: Chrome headless em 5 larguras + portão</td><td>Só checklist</td><td><code>legacy-scan</code> do código</td><td>Lê o código contra o checklist</td></tr>
+        <tr><th>Determinístico?</th><td>Detector, sim</td><td>Checker, sim</td><td>Busca BM25, sim</td><td>Busca, sim</td><td>Não: regras fixas, aplicadas pelo modelo</td></tr>
+        <tr><th>Funciona no CI?</th><td>Sim (SARIF, GitHub)</td><td>Scripts Node, adaptável</td><td>Não</td><td>Scan via CLI</td><td>Não</td></tr>
+        <tr><th>Ponto forte</th><td>Iterar no que existe</td><td>Resultado final "de portfólio"</td><td>Amplitude de conhecimento</td><td>Correção técnica, autoridade</td><td>Leve e direto (<code>arquivo:linha</code>)</td></tr>
+        <tr><th>Ponto fraco</th><td>Do zero exige alvos estreitos</td><td>Muito estreito e opinativo</td><td>Tende ao clichê; não verifica</td><td>Não trata estética</td><td>Regras de React e de texto em inglês</td></tr>
       </tbody>
     </table>
     </div>
@@ -962,6 +1016,7 @@ npx modern-web-guidance@latest legacy-scan .</code></pre>
       <div><b>Dev frontend no dia a dia</b><span>Impeccable + Modern Web Guidance.</span></div>
       <div><b>Agência ou freelancer de sites</b><span>Taste Skill para criar, Impeccable para ajustar.</span></div>
       <div><b>App mobile ou desktop</b><span>UI UX Pro Max (as outras são só web).</span></div>
+      <div><b>Só uma revisão pontual</b><span>Web Design Guidelines: sem hooks e sem serviço.</span></div>
     </div>
     <div class="callout" style="--c:var(--t-design)">
       <p><strong>Evite instalar as três de estética ao mesmo tempo.</strong> Elas dão instruções diferentes para a mesma decisão (paleta, tipografia, layout), e o agente pode misturá-las. Escolha uma como "diretora de arte" e use as outras sob demanda.</p>
@@ -1336,7 +1391,7 @@ Using /hyperframes, create a 10-second product intro with a fade-in title.</code
 </section>
 
 <footer class="colophon">
-  <p>Fontes: READMEs e metadados públicos dos 16 repositórios listados em <code>skills_analyze.md</code>, consultados em 13/12/2026. Vereditos e comparativos são análise editorial, não testes de bancada.</p>
+  <p>Fontes: READMEs e metadados públicos dos 17 repositórios listados em <code>skills_analyze.md</code>, consultados em 13/12/2026. Vereditos e comparativos são análise editorial, não testes de bancada.</p>
   <p>HTML e CSS puros, sem JavaScript. Respeita tema claro/escuro do sistema e imprime sem o sumário lateral.</p>
 </footer>
 

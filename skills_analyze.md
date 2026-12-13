@@ -14,3 +14,4 @@ https://github.com/multica-ai/andrej-karpathy-skills
 https://github.com/obra/superpowers/tree/main
 https://github.com/tt-a1i/archify
 https://github.com/heygen-com/hyperframes
+https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md
